@@ -24,7 +24,7 @@ export const legalNav = [
 
 /** Proposed delivery methodology (approval ref AR-020). */
 export const approach = {
-  status: "proposed" as const,
+  status: "approved" as "proposed" | "approved",
   approvalRef: "AR-020",
   steps: [
     { number: "01", title: "Understand requirements", text: "We begin by understanding the operating context, objectives, constraints and stakeholders behind each requirement." },
@@ -35,7 +35,13 @@ export const approach = {
   ],
 };
 
-/** Proposed partnership models (approval ref AR-050). These describe possible models, not existing relationships. */
+/** Partnership section, models, criteria, process and form wording (approval refs AR-050, AR-051). */
+export const partnershipsContent = {
+  status: "approved" as "proposed" | "approved",
+  approvalRefs: ["AR-050", "AR-051"],
+};
+
+/** Partnership models (approval ref AR-050). These describe possible models, not existing relationships. */
 export const partnershipModels = [
   { title: "Technology collaboration", text: "For technology providers whose solutions could strengthen security and decision-making for institutional clients.", audience: "Technology providers" },
   { title: "Manufacturer representation", text: "For equipment manufacturers seeking responsible representation, requirement insight and lifecycle support in new markets.", audience: "Equipment manufacturers" },
@@ -72,4 +78,4 @@ export const partnerTypes = [
 /** Legal templates (privacy policy, website terms). Approval ref AR-070. */
 export const legalPages = { status: "proposed" as "proposed" | "approved", approvalRef: "AR-070" };
 /** Brand identity concepts (logo, palette, typography). Approval ref AR-080. */
-export const brandIdentity = { status: "proposed" as "proposed" | "approved", approvalRef: "AR-080" };
+export const brandIdentity = { status: "approved" as "proposed" | "approved", approvalRef: "AR-080" };

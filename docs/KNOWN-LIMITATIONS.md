@@ -1,6 +1,6 @@
 # Known Limitations and Recommended Next Steps
 
-1. **All business content is unapproved draft copy.** The production build is blocked until approvals are recorded. This is intentional.
+1. **Legal approvals outstanding.** The client approved the copy and designs on 3 Dec 2026. The production build stays blocked until the responsibility principles (AR-060 to AR-068) and legal pages (AR-070) receive legal approval. This is intentional.
 2. **No company facts supplied.** Legal entity, registration, contact details, offices and social links are empty and hidden. The footer copyright currently uses the trading name.
 3. **No photography.** The site uses original generated isometric artwork (`GeoArt`) as its interim visual language. Product category pages have no product photos. Licensed or commissioned photography would strengthen the products area in particular.
 4. **No individual products.** Only an unpublished template exists. Product categories invite enquiry instead.

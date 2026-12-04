@@ -24,7 +24,7 @@ export const company = {
     "Integrated defence, security and technology solutions for an increasingly complex world.",
 
   /** Approval status for all corporate statements on this page (ref AR-001 to AR-006). */
-  status: "proposed" as ReviewStatus,
+  status: "approved" as ReviewStatus,
 
   introduction: {
     heading: "One partner across advice, technology and equipment.",

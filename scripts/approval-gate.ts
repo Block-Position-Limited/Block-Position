@@ -10,7 +10,7 @@
  */
 import { allContent } from "../src/content";
 import { company } from "../src/content/company";
-import { approach, brandIdentity, legalPages } from "../src/content/site";
+import { approach, brandIdentity, legalPages, partnershipsContent } from "../src/content/site";
 
 type Row = { ref: string; type: string; item: string };
 const pending: Row[] = [];
@@ -20,6 +20,9 @@ if (company.status === "proposed") {
 }
 if (approach.status === "proposed") {
   pending.push({ ref: approach.approvalRef, type: "Methodology", item: "Our Approach (5 steps)" });
+}
+if (partnershipsContent.status === "proposed") {
+  pending.push({ ref: "AR-050–051", type: "Partnerships", item: "Partnership section, models, criteria and form wording" });
 }
 if (legalPages.status === "proposed") {
   pending.push({ ref: legalPages.approvalRef, type: "Legal", item: "Privacy policy and website terms (legal review)" });
@@ -63,7 +66,7 @@ const missingFacts = [
 const env = process.env.NEXT_PUBLIC_SITE_ENV ?? "development";
 const line = "─".repeat(72);
 console.log(`\n${line}\nBlock Position approval gate  (NEXT_PUBLIC_SITE_ENV=${env})\n${line}`);
-console.log(`Visible content awaiting client approval: ${pending.length}`);
+console.log(`Visible content awaiting approval: ${pending.length}`);
 for (const r of pending) console.log(`  ${r.ref.padEnd(10)} ${r.type.padEnd(26)} ${r.item}`);
 console.log(`\nUnpublished drafts (hidden in production): ${drafts.length}`);
 for (const d of drafts) console.log(`  ${d}`);

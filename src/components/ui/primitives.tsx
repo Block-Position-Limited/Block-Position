@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { showDrafts } from "@/lib/site-config";
+import { isApproved } from "@/content/approvals";
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12", className)} {...props} />;
@@ -138,6 +139,8 @@ export function DraftMarker({
   className?: string;
 }) {
   if (!showDrafts) return null;
+  // Markers tied to an approval reference disappear once that content is approved.
+  if (approvalRef && isApproved(approvalRef)) return null;
   return (
     <span
       className={cn(

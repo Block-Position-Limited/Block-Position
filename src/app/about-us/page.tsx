@@ -55,7 +55,7 @@ export default function AboutPage() {
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Eyebrow number="03" tone="dark">Mission & Vision</Eyebrow>
-            <DraftMarker label="Draft statements proposed for client approval" approvalRef="AR-003" />
+            <DraftMarker approvalRef="AR-003" />
           </div>
           <div className="mt-12 grid gap-px bg-line-dark lg:grid-cols-2">
             {[

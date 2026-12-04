@@ -169,7 +169,7 @@ export default function HomePage() {
             intro="The organisations we are established to support share a common need: capability they can rely on when it matters."
             action={<TextLink href="/sectors" tone="dark">All sectors</TextLink>}
           />
-          <DraftMarker label="Sector list awaiting client confirmation" approvalRef="AR-040 to AR-045" className="mt-8" />
+          <DraftMarker approvalRef="AR-040 to AR-045" className="mt-8" />
           <ul className="mt-14 border-b border-line-dark">
             {sectors.map((s, i) => <SectorRow key={s.slug} sector={s} index={i} />)}
           </ul>
@@ -234,7 +234,7 @@ export default function HomePage() {
             intro="In defence and security, how something is done matters as much as what is delivered. Ethics, responsible procurement, regulatory compliance and sound governance shape every engagement."
             action={<TextLink href="/corporate-responsibility">Our principles</TextLink>}
           />
-          <DraftMarker label="Policy statements: client and legal approval required" approvalRef="AR-060 to AR-068" className="mt-8" />
+          <DraftMarker label="Policy statements: legal approval required" approvalRef="AR-060 to AR-068" className="mt-8" />
           <div className="mt-14 grid gap-px bg-line-light sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p) => (
               <div key={p.slug} className="bg-paper p-8" data-reveal>

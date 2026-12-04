@@ -39,7 +39,7 @@ export default function ResponsibilityPage() {
             </ol>
           </nav>
           <div className="lg:col-span-8 lg:col-start-5">
-            <DraftMarker label="All statements proposed: client and legal approval required before publication" />
+            <DraftMarker label="Copy reviewed by client: legal approval required before publication" />
             <div className="mt-6 divide-y divide-line-light border-y border-line-light">
               {principles.map((p, i) => (
                 <article key={p.slug} id={p.slug} className="scroll-mt-28 py-12" data-reveal>
