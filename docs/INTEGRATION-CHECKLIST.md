@@ -5,7 +5,7 @@ The endpoint is `POST /api/enquiry` (`src/app/api/enquiry/route.ts`). Delivery i
 
 ### Option A: email via Resend
 - [ ] Create a Resend account; add and verify the sending domain (adds DKIM/SPF `TXT` records: **add, do not replace** existing records; coordinate with whoever manages email)
-- [ ] Set `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL` (comma-separated), `ENQUIRY_FROM_EMAIL`
+- [ ] Set `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL=corporate@quantumintel.co` (agreed 4 Dec 2026), `ENQUIRY_FROM_EMAIL` (for example `Block Position Website <website@blockposition.com>`; the sending domain blockposition.com must be verified in Resend)
 - [ ] Enquiries arrive with subject `[BP-YYMMDD-XXXXXX] <Category>: <Organisation>` and `Reply-To` set to the enquirer
 - [ ] In Resend, disable inbound/receiving features that are not needed
 
@@ -28,8 +28,9 @@ The built-in limiter is in-memory per server instance (see KNOWN-LIMITATIONS).
 - [ ] For strict global limits, enable the Vercel Firewall rate-limit rule for `/api/enquiry`, **or** replace `src/lib/rate-limit.ts` with Upstash Redis (`@upstash/ratelimit`); the function signature can stay the same.
 
 ## 4. Analytics
-- [ ] Decide on analytics (client approval; privacy policy update)
-- [ ] Vercel Web Analytics: enable in Vercel, set `NEXT_PUBLIC_ENABLE_ANALYTICS=true`
+- [x] Decided 4 Dec 2026: Vercel Web Analytics now (already reflected in the privacy policy); GA4 later
+- [ ] Vercel Web Analytics: enable in Vercel, set `NEXT_PUBLIC_ENABLE_ANALYTICS=true` in Production
+- [ ] GA4 (later): add a consent banner, CSP entries and a privacy policy update first (see DEPLOYMENT §7)
 
 ## 5. Search
 - [ ] Search Console domain property and sitemap submission (DEPLOYMENT §7)

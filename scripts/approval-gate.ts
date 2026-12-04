@@ -74,6 +74,21 @@ console.log(`\nCompany facts not yet supplied (hidden until provided): ${missing
 for (const m of missingFacts) console.log(`  ${m}`);
 console.log(line);
 
+// The privacy policy and terms name the controller: these facts are required to go live.
+const requiredForLegal = [
+  !company.legalName && "Registered legal entity name",
+  !company.registration && "Company registration number and jurisdiction",
+  !company.registeredAddress && "Registered office address",
+  !company.contact.email && "Privacy contact email (company.contact.email)",
+].filter(Boolean) as string[];
+if (env === "production" && requiredForLegal.length) {
+  console.error(
+    `BUILD STOPPED: the privacy policy and website terms need these company facts before launch: ${requiredForLegal.join("; ")}.\n` +
+      "Add them in src/content/company.ts.\n",
+  );
+  process.exit(1);
+}
+
 if (blockedProducts.length) {
   console.error(`\nPublished products failing publication checks: ${blockedProducts.join(", ")}`);
   if (env === "production") {

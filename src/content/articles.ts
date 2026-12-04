@@ -14,7 +14,8 @@ export const articleCategories: ArticleCategory[] = [
  * staging for review (with a draft banner) and are never shown or indexed in
  * production. Set `published: true` only after client approval.
  *
- * The three drafts below are proposed launch perspectives written for review.
+ * The three launch articles below were approved on 4 Dec 2026. Their dates are
+ * set to 4 Dec 2026: change `date` to the actual launch day before go-live.
  */
 export const articles: Article[] = [
   {
@@ -23,8 +24,8 @@ export const articles: Article[] = [
     excerpt:
       "Equipment, technology and expertise are often procured separately. The capability they are meant to create is not.",
     category: "industry-perspectives",
-    date: "2027-01-15",
-    published: false,
+    date: "2026-12-04",
+    published: true,
     seoDescription:
       "Why institutions achieve better security outcomes when advisory, technology, training and equipment are planned together.",
     visual: { art: "city", seed: 41 },
@@ -45,8 +46,8 @@ export const articles: Article[] = [
     excerpt:
       "Due diligence is not an administrative step. It is part of what makes equipment fit for institutional use.",
     category: "responsible-innovation",
-    date: "2027-02-05",
-    published: false,
+    date: "2026-12-04",
+    published: true,
     seoDescription:
       "Why supplier due diligence, provenance and compliance are central to responsible equipment sourcing for institutions.",
     visual: { art: "array", seed: 42 },
@@ -64,8 +65,8 @@ export const articles: Article[] = [
     excerpt:
       "The events organisations most need to be ready for are often the ones they rarely experience. Scenario-based learning closes that gap.",
     category: "capability-development",
-    date: "2027-03-01",
-    published: false,
+    date: "2026-12-04",
+    published: true,
     seoDescription:
       "How scenario and simulation-based training helps organisations prepare for rare, high-consequence events.",
     visual: { art: "steps", seed: 43 },

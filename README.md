@@ -2,7 +2,7 @@
 
 Production codebase for **https://www.blockposition.com**: the corporate website of Block Position, *Defence, Security & Strategic Technology Solutions*.
 
-> **Status: pre-launch.** The client approved the website copy and designs on 3 Dec 2026. Legal approval of the responsibility principles and legal pages is still outstanding. The production build refuses to ship unapproved content (see [Approval workflow](#approval-workflow)). Read `docs/CLIENT-APPROVAL-REGISTER.md` before launch.
+> **Status: pre-launch.** All content is approved (3–4 Dec 2026). Before launch, add the registered company details in `src/content/company.ts`; the production build stops until they are present. The production build refuses to ship unapproved content (see [Approval workflow](#approval-workflow)). Read `docs/CLIENT-APPROVAL-REGISTER.md` before launch.
 
 | | |
 |---|---|

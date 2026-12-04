@@ -76,6 +76,6 @@ export const partnerTypes = [
 ] as const;
 
 /** Legal templates (privacy policy, website terms). Approval ref AR-070. */
-export const legalPages = { status: "proposed" as "proposed" | "approved", approvalRef: "AR-070" };
+export const legalPages = { status: "approved" as "proposed" | "approved", approvalRef: "AR-070" };
 /** Brand identity concepts (logo, palette, typography). Approval ref AR-080. */
 export const brandIdentity = { status: "approved" as "proposed" | "approved", approvalRef: "AR-080" };

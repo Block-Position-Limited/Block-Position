@@ -1,6 +1,6 @@
 # Deployment: GitHub, Vercel and www.blockposition.com
 
-> **Authorisation:** nothing in this guide should be applied to live DNS, email or hosting without written authorisation from Block Position. Record who authorised each change and when.
+> **Authorisation:** on 4 Dec 2026 the client authorised **Victor Sonde or Levi Udoh** to make DNS and hosting changes for blockposition.com. Record who made each change and when, and back up the DNS zone first.
 
 ## 1. GitHub repository
 ```bash
@@ -24,7 +24,7 @@ git push -u origin main
 | Enquiry delivery (one option) | live provider | test inbox / webhook |
 | `ENQUIRY_ALLOWED_ORIGINS` | — | staging URL(s) if different from the request host |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | recommended | optional |
-| `NEXT_PUBLIC_ENABLE_ANALYTICS` | `true` if approved | `false` |
+| `NEXT_PUBLIC_ENABLE_ANALYTICS` | `true` (approved 4 Dec 2026) | `false` |
 
 3. **Production builds fail while any visible content is still `proposed`.** This is intentional. Complete approvals first (or, for a rehearsal only, set `APPROVAL_GATE=warn` on a non-public deployment).
 
@@ -66,6 +66,7 @@ git push -u origin main
 ## 7. Search Console and analytics
 - **Google Search Console:** add a *Domain property* for `blockposition.com` (DNS TXT verification: add the TXT record **without** removing others). Submit `https://www.blockposition.com/sitemap.xml`.
 - **Bing Webmaster Tools:** import from Search Console.
+- **Google Analytics 4 (planned later):** GA4 sets cookies, so before adding it you will need a cookie consent banner (consent before any GA script loads), CSP additions in `next.config.ts` for `https://www.googletagmanager.com` and `https://*.google-analytics.com`, and an update to the privacy policy's "Analytics and cookies" section.
 - **Analytics:** Vercel Web Analytics is built in and cookieless. Enable it in the Vercel project, then set `NEXT_PUBLIC_ENABLE_ANALYTICS=true`. The CSP already permits it. If another analytics tool is chosen, update the CSP in `next.config.ts` and the privacy policy.
 
 ## 8. Rollback
