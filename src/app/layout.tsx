@@ -5,7 +5,6 @@ import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 import { Header, type MegaMenus } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { EnvironmentBanner } from "@/components/layout/page-parts";
 import { RevealController } from "@/components/ui/reveal";
 import { company, getCapabilities, getProductCategories, primaryCta, primaryNav } from "@/content";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
@@ -65,7 +64,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <EnvironmentBanner />
         <Header nav={primaryNav} mega={mega} cta={primaryCta} />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}

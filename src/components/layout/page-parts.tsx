@@ -111,13 +111,3 @@ export function CtaBand({
     </section>
   );
 }
-
-/** Thin top bar shown on staging/development only. */
-export function EnvironmentBanner() {
-  if (!showDrafts) return null;
-  return (
-    <aside aria-label="Environment notice" className="bg-[#c9a227] px-4 py-1.5 text-center font-mono text-[0.6875rem] tracking-wide text-obsidian">
-      {siteEnv.toUpperCase()} PREVIEW · Not for publication · Not indexed
-    </aside>
-  );
-}
