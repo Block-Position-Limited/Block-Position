@@ -10,11 +10,11 @@ import type { ReviewStatus } from "./types";
 export const company = {
   name: "Block Position",
   /** Registered legal entity name, e.g. "Block Position Limited". TBC by client. */
-  legalName: null as string | null,
+  legalName: "Block Position Limited" as string | null,
   /** Company registration number and jurisdiction. TBC by client. */
-  registration: null as { number: string; jurisdiction: string } | null,
+  registration: { number: "RC 8546088", jurisdiction: "Nigeria" } as { number: string; jurisdiction: string } | null,
   /** Registered office address. TBC by client. */
-  registeredAddress: null as string | null,
+  registeredAddress: "598 Sunrise Estate, Asokoro, Abuja, Nigeria" as string | null,
 
   domain: "www.blockposition.com",
   proposition: "Defence, Security & Strategic Technology Solutions",
@@ -67,11 +67,11 @@ export const company = {
 
   contact: {
     /** Approved general enquiries address, e.g. "enquiries@blockposition.com". TBC. */
-    email: null as string | null,
+    email: "blockpositionlimited@gmail.com" as string | null,
     /** Approved telephone number in international format. TBC. */
     phone: null as string | null,
     /** Approved office address(es) for publication. TBC. */
-    offices: [] as { label: string; address: string }[],
+    offices: [{ label: "Office", address: "598 Sunrise Estate, Asokoro, Abuja, Nigeria" }] as { label: string; address: string }[],
     responseCommitment:
       "We aim to acknowledge business enquiries within two working days.",
   },

@@ -17,7 +17,7 @@ export default function ResponsibilityPage() {
       <PageHero
         eyebrow="Corporate Responsibility"
         title="Responsibility is part of the specification."
-        intro="Organisations working in defence and security carry particular obligations. These principles describe how Block Position intends to meet them: in how we source, how we represent products, how we handle information and how we choose who we work with."
+        intro="Organisations working in defence and security carry particular obligations. These principles set out how Block Position meets them: in how we source, how we represent products, how we handle information and how we choose who we work with."
         crumbs={[{ label: "Corporate Responsibility", href: "/corporate-responsibility" }]}
         visual={{ art: "steps", seed: 81 }}
         draftRef="AR-060 to AR-068"
@@ -39,7 +39,7 @@ export default function ResponsibilityPage() {
             </ol>
           </nav>
           <div className="lg:col-span-8 lg:col-start-5">
-            <DraftMarker label="Copy reviewed by client: legal approval required before publication" />
+            <DraftMarker label="Responsibility principles" approvalRef="AR-060 to AR-068" />
             <div className="mt-6 divide-y divide-line-light border-y border-line-light">
               {principles.map((p, i) => (
                 <article key={p.slug} id={p.slug} className="scroll-mt-28 py-12" data-reveal>
@@ -55,8 +55,8 @@ export default function ResponsibilityPage() {
               ))}
             </div>
             <p className="mt-10 text-sm leading-relaxed text-slate">
-              These principles describe Block Position&rsquo;s intended standards of conduct. They do not represent a
-              claim of certification or compliance with any named standard. Concerns about conduct can be raised
+              These principles set out the standards of conduct Block Position applies to its business. They are not a
+              claim of certification against any named standard. Concerns about conduct can be raised in confidence
               through our contact page.
             </p>
           </div>

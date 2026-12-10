@@ -3,8 +3,8 @@ import { company } from "@/content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Website Terms",
-  description: "Terms governing use of the Block Position website.",
+  title: "Website Terms and Conditions",
+  description: "The terms and conditions governing use of the Block Position website.",
   path: "/website-terms",
 });
 
@@ -16,10 +16,10 @@ export default function TermsPage() {
   const owner = company.legalName ?? "[Registered legal entity name]";
   return (
     <LegalPage
-      title="Website Terms"
+      title="Website Terms and Conditions"
       intro="The terms that govern your use of this website."
       path="/website-terms"
-      updated="4 December 2026"
+      updated="10 December 2026"
     >
       <h2>About these terms</h2>
       <p>

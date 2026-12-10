@@ -66,7 +66,7 @@ export function Footer() {
           <div className="space-y-1">
             <p>© {year} {company.legalName ?? company.name}. All rights reserved.</p>
             {company.registration && (
-              <p>Registered in {company.registration.jurisdiction}, No. {company.registration.number}{company.registeredAddress ? `. Registered office: ${company.registeredAddress}` : ""}</p>
+              <p>Registered in {company.registration.jurisdiction}, No. {company.registration.number}{company.registeredAddress && !contact.offices.some((o) => o.address === company.registeredAddress) ? `. Registered office: ${company.registeredAddress}` : ""}</p>
             )}
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
