@@ -19,7 +19,7 @@ export const primaryCta = { label: "Discuss Your Requirements", href: "/contact"
 export const legalNav = [
   { label: "Corporate Responsibility", href: "/corporate-responsibility" },
   { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Website Terms", href: "/website-terms" },
+  { label: "Terms and Conditions", href: "/website-terms" },
 ];
 
 /** Proposed delivery methodology (approval ref AR-020). */

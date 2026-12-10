@@ -29,7 +29,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       intro="How we collect, use and protect personal information submitted through this website."
       path="/privacy-policy"
-      updated="4 December 2026"
+      updated="10 December 2026"
     >
       <h2>Who we are</h2>
       <p>
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>Vercel Inc. (website hosting and privacy-friendly, cookieless website analytics)</li>
-        <li>Our email delivery provider, which transmits enquiries to our team</li>
+        <li>Resend Inc. (email delivery, which transmits enquiries to our team)</li>
       </ul>
       <p>We may also disclose information where required by law or by a competent authority.</p>
 
