@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: PageProps<"/products-and-s
         <div className="border-b border-dashed border-[#c9a227] bg-[#c9a227]/10">
           <Container className="py-5 text-sm">
             <DraftMarker label={p.published ? "Published product" : "Unpublished: never shown in production"} />
-            <ul className="mt-3 grid gap-1 font-mono text-xs text-graphite sm:grid-cols-3">
+            <ul className="mt-3 grid gap-1 font-mono text-xs text-ink sm:grid-cols-3">
               <li>{c.dataVerified ? "✓" : "✗"} Data verified against source documents</li>
               <li>{c.manufacturerAuthorisationOnFile ? "✓" : "✗"} Manufacturer authorisation on file</li>
               <li>{c.tradeComplianceReviewed ? "✓" : "✗"} Trade-compliance review complete</li>
@@ -76,7 +76,7 @@ export default async function ProductPage({ params }: PageProps<"/products-and-s
                 <Eyebrow>Intended Professional Applications</Eyebrow>
                 <ul className="mt-6 space-y-3">
                   {p.applications.map((a) => (
-                    <li key={a} className="flex gap-4"><span aria-hidden className="mt-2.5 size-2 shrink-0 bg-cobalt" />{a}</li>
+                    <li key={a} className="flex gap-4"><span aria-hidden className="mt-2.5 size-2 shrink-0 bg-accent" />{a}</li>
                   ))}
                 </ul>
               </div>
@@ -111,7 +111,7 @@ export default async function ProductPage({ params }: PageProps<"/products-and-s
           <aside className="space-y-10 lg:col-span-4 lg:col-start-9">
             {p.manufacturer && (
               <div className="border-t border-line-light pt-6">
-                <h2 className="eyebrow text-cobalt">Manufacturer</h2>
+                <h2 className="eyebrow text-accent">Manufacturer</h2>
                 <p className="mt-3 font-display text-lg">{p.manufacturer.name}</p>
                 {p.manufacturer.url && (
                   <a href={p.manufacturer.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-sm underline underline-offset-4">
@@ -122,7 +122,7 @@ export default async function ProductPage({ params }: PageProps<"/products-and-s
             )}
             {p.certifications.length > 0 && (
               <div className="border-t border-line-light pt-6">
-                <h2 className="eyebrow text-cobalt">Certification</h2>
+                <h2 className="eyebrow text-accent">Certification</h2>
                 <ul className="mt-3 space-y-3 text-[0.9375rem]">
                   {p.certifications.map((cert) => (
                     <li key={cert.reference}>
@@ -135,7 +135,7 @@ export default async function ProductPage({ params }: PageProps<"/products-and-s
             )}
             {p.documents.length > 0 && (
               <div className="border-t border-line-light pt-6">
-                <h2 className="eyebrow text-cobalt">Supporting Documentation</h2>
+                <h2 className="eyebrow text-accent">Supporting Documentation</h2>
                 <ul className="mt-3 space-y-2">
                   {p.documents.map((d) => (
                     <li key={d.href}>

@@ -46,7 +46,7 @@ export function InsightsIndex({ category }: { category?: string }) {
             </div>
             </>
           ) : (
-            <div className="max-w-2xl border-l-2 border-cobalt pl-6">
+            <div className="max-w-2xl border-l-2 border-accent pl-6">
               <h2 className="font-display text-2xl font-medium tracking-tight">Perspectives will be published here.</h2>
               <p className="mt-3 text-slate">Block Position will share industry perspectives and company announcements on this page.</p>
             </div>
@@ -60,5 +60,5 @@ export function InsightsIndex({ category }: { category?: string }) {
 const chip = (active: boolean) =>
   cn(
     "inline-flex min-h-10 items-center border px-4 text-sm transition-colors",
-    active ? "border-graphite bg-graphite text-cloud" : "border-line-light text-graphite hover:border-graphite",
+    active ? "border-ink bg-ink text-cloud" : "border-line-light text-ink hover:border-ink",
   );

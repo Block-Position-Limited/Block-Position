@@ -3,9 +3,9 @@ import { GeoArt } from "@/components/visual/geo-art";
 
 export default function NotFound() {
   return (
-    <section className="relative isolate overflow-hidden bg-graphite text-cloud">
+    <section className="relative isolate overflow-hidden bg-ink text-cloud">
       <GeoArt variant="horizon" seed={404} className="absolute inset-0 -z-10 size-full opacity-60" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-graphite via-graphite/90 to-graphite/30" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/90 to-ink/30" />
       <Container className="flex min-h-[70vh] flex-col justify-center py-24">
         <p className="eyebrow text-signal">Error 404</p>
         <h1 className="text-display-lg mt-6 max-w-3xl">This page is not in position.</h1>

@@ -47,7 +47,7 @@ export default function ProductsPage() {
           <div className="mt-14 grid gap-px border border-line-light bg-line-light md:grid-cols-3">
             {standards.map((s) => (
               <div key={s.title} className="bg-cloud p-8" data-reveal>
-                <s.icon aria-hidden className="size-6 text-cobalt" strokeWidth={1.5} />
+                <s.icon aria-hidden className="size-6 text-accent" strokeWidth={1.5} />
                 <h3 className="mt-6 font-display text-xl font-medium tracking-tight">{s.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{s.text}</p>
               </div>

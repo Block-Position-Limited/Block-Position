@@ -171,15 +171,15 @@ export function GeoArt({
     >
       <defs>
         <radialGradient id={`${id}bg`} gradientUnits="userSpaceOnUse" cx={vb.x + vb.w / 2} cy={vb.y + vb.h * 0.38} r={Math.max(vb.w, vb.h) * 0.75}>
-          <stop offset="0" stopColor="#2a2e36" />
-          <stop offset="1" stopColor="#16181d" />
+          <stop offset="0" stopColor="#134b50" />
+          <stop offset="1" stopColor="#0d3b3f" />
         </radialGradient>
         <linearGradient id={`${id}fade`} gradientUnits="userSpaceOnUse" x1="0" y1={vb.y} x2="0" y2={vb.y + vb.h}>
-          <stop offset="0.55" stopColor="#16181d" stopOpacity="0" />
-          <stop offset="1" stopColor="#16181d" stopOpacity="0.85" />
+          <stop offset="0.55" stopColor="#0d3b3f" stopOpacity="0" />
+          <stop offset="1" stopColor="#0d3b3f" stopOpacity="0.85" />
         </linearGradient>
         <pattern id={`${id}grid`} width="48" height="48" patternUnits="userSpaceOnUse">
-          <path d="M48 0H0V48" fill="none" stroke="#a6adb5" strokeOpacity="0.07" strokeWidth="1" />
+          <path d="M48 0H0V48" fill="none" stroke="#b5cacc" strokeOpacity="0.07" strokeWidth="1" />
         </pattern>
       </defs>
       <rect x={vb.x - vb.w} y={vb.y - vb.h} width={vb.w * 3} height={vb.h * 3} fill={`url(#${id}bg)`} />
@@ -191,8 +191,8 @@ export function GeoArt({
           const left = poly([proj(x, y + d, z), proj(x + w, y + d, z), proj(x + w, y + d, z + h), proj(x, y + d, z + h)]);
           const right = poly([proj(x + w, y, z), proj(x + w, y + d, z), proj(x + w, y + d, z + h), proj(x + w, y, z + h)]);
           const [t, l, rr, s] = b.accent
-            ? ["#4a78ee", "#1d4ed8", "#163fae", "#a5bfff"]
-            : ["#353a43", "#22252c", "#18191e", "#a6adb5"];
+            ? ["#f08a5d", "#e8612c", "#c2410c", "#ffc4a8"]
+            : ["#1d5a5f", "#134549", "#0c3336", "#b5cacc"];
           return (
             <g key={i} stroke={s} strokeOpacity={b.accent ? 0.5 : 0.26}>
               <polygon points={left} fill={l} />

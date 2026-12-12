@@ -43,7 +43,7 @@ export default async function CapabilityPage({ params }: PageProps<"/capabilitie
           <div className="mt-14 grid gap-px border border-line-light bg-line-light sm:grid-cols-2 lg:grid-cols-3">
             {c.areas.map((a, i) => (
               <div key={a.title} className="bg-cloud p-8" data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 70}ms` }}>
-                <span className="font-display text-xs text-cobalt tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-xs text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 font-display text-xl font-medium tracking-tight">{a.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{a.description}</p>
               </div>
@@ -62,7 +62,7 @@ export default async function CapabilityPage({ params }: PageProps<"/capabilitie
             <ul className="space-y-4 lg:col-span-6 lg:col-start-7">
               {c.outcomes.map((o) => (
                 <li key={o} className="flex gap-4 border-b border-line-light pb-4 text-lg" data-reveal>
-                  <span aria-hidden className="mt-2.5 size-2 shrink-0 bg-cobalt" />
+                  <span aria-hidden className="mt-2.5 size-2 shrink-0 bg-accent" />
                   {o}
                 </li>
               ))}

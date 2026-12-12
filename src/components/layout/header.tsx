@@ -80,7 +80,7 @@ export function Header({
       ref={headerRef}
       className={cn(
         "sticky top-0 z-50 border-b text-cloud transition-colors duration-300",
-        scrolled || open ? "border-line-dark bg-graphite/95 backdrop-blur-md" : "border-transparent bg-graphite",
+        scrolled || open ? "border-line-dark bg-ink/95 backdrop-blur-md" : "border-transparent bg-ink",
       )}
       onMouseLeave={() => open && hoverOpen(null)}
     >
@@ -137,7 +137,7 @@ export function Header({
         <div className="flex items-center gap-3">
           <Link
             href={cta.href}
-            className="hidden min-h-11 items-center gap-2 bg-cobalt px-5 text-[0.875rem] font-medium text-cloud transition-colors hover:bg-cobalt-dark md:inline-flex"
+            className="hidden min-h-11 items-center gap-2 bg-accent px-5 text-[0.875rem] font-medium text-cloud transition-colors hover:bg-accent-dark md:inline-flex"
           >
             {cta.label}
             <ArrowRight aria-hidden className="size-4" />
@@ -165,7 +165,7 @@ export function Header({
             id={`${baseId}-${key}`}
             hidden={open !== key}
             onMouseEnter={() => hoverOpen(key)}
-            className="absolute inset-x-0 top-full hidden border-b border-line-dark bg-graphite xl:block"
+            className="absolute inset-x-0 top-full hidden border-b border-line-dark bg-ink xl:block"
           >
             <div className="mx-auto grid max-w-[88rem] grid-cols-12 gap-10 px-12 py-12">
               <div className="col-span-3 border-r border-line-dark pr-10">
@@ -265,7 +265,7 @@ function MobileNav({
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
-      className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-graphite text-cloud xl:hidden"
+      className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-ink text-cloud xl:hidden"
     >
       <div className="flex h-18 shrink-0 items-center justify-between border-b border-line-dark px-5 sm:px-8">
         <Logo className="h-7" />
@@ -329,7 +329,7 @@ function MobileNav({
         </ul>
         <Link
           href={cta.href}
-          className="mt-8 flex min-h-12 items-center justify-center gap-2 bg-cobalt px-5 font-medium text-cloud"
+          className="mt-8 flex min-h-12 items-center justify-center gap-2 bg-accent px-5 font-medium text-cloud"
         >
           {cta.label}
           <ArrowRight aria-hidden className="size-4" />

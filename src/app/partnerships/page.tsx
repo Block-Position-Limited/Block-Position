@@ -44,7 +44,7 @@ export default function PartnershipsPage() {
             {partnershipModels.map((m, i) => (
               <div key={m.title} className="bg-cloud p-8 lg:p-10" data-reveal>
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-sm text-cobalt tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-sm text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   <span className="eyebrow text-slate">{m.audience}</span>
                 </div>
                 <h3 className="text-display-sm mt-8">{m.title}</h3>

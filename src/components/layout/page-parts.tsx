@@ -59,7 +59,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-graphite text-cloud">
+    <section className="relative overflow-hidden bg-ink text-cloud">
       <div aria-hidden className="bg-grid-dark absolute inset-0 opacity-60" />
       <Container className="relative pt-10 pb-16 sm:pb-20 lg:pt-12 lg:pb-24">
         <Breadcrumbs items={crumbs} />
@@ -94,9 +94,9 @@ export function CtaBand({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <section className="relative overflow-hidden bg-iron text-cloud">
+    <section className="relative overflow-hidden bg-ink-3 text-cloud">
       <GeoArt variant="horizon" seed={77} className="absolute inset-0 size-full opacity-40" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-iron via-iron/90 to-iron/40" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink-3 via-ink-3/90 to-ink-3/40" />
       <Container className="relative py-20 lg:py-28">
         <div className="max-w-3xl" data-reveal>
           <Eyebrow tone="dark">Engage</Eyebrow>
@@ -116,7 +116,7 @@ export function CtaBand({
 export function EnvironmentBanner() {
   if (!showDrafts) return null;
   return (
-    <aside aria-label="Environment notice" className="bg-[#c9a227] px-4 py-1.5 text-center font-mono text-[0.6875rem] tracking-wide text-graphite">
+    <aside aria-label="Environment notice" className="bg-[#c9a227] px-4 py-1.5 text-center font-mono text-[0.6875rem] tracking-wide text-ink">
       {siteEnv.toUpperCase()} PREVIEW · Not for publication · Not indexed
     </aside>
   );

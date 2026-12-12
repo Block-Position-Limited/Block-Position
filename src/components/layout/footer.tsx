@@ -19,7 +19,7 @@ export function Footer() {
   const { contact, social } = company;
 
   return (
-    <footer className="bg-graphite text-cloud" aria-labelledby="footer-heading">
+    <footer className="bg-ink text-cloud" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">Footer</h2>
       <Container className="border-t border-line-dark pt-16 pb-10 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
