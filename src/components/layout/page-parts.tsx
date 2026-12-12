@@ -21,10 +21,10 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
             return (
               <li key={c.href} className="flex items-center gap-1.5">
                 {last ? (
-                  <span aria-current="page" className="text-ivory">{c.label}</span>
+                  <span aria-current="page" className="text-cloud">{c.label}</span>
                 ) : (
                   <>
-                    <Link href={c.href} className="hover:text-ivory">{c.label}</Link>
+                    <Link href={c.href} className="hover:text-cloud">{c.label}</Link>
                     <ChevronRight aria-hidden className="size-3.5 text-steel-dim" />
                   </>
                 )}
@@ -59,7 +59,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-obsidian text-ivory">
+    <section className="relative overflow-hidden bg-graphite text-cloud">
       <div aria-hidden className="bg-grid-dark absolute inset-0 opacity-60" />
       <Container className="relative pt-10 pb-16 sm:pb-20 lg:pt-12 lg:pb-24">
         <Breadcrumbs items={crumbs} />
@@ -94,9 +94,9 @@ export function CtaBand({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <section className="relative overflow-hidden bg-gunmetal text-ivory">
+    <section className="relative overflow-hidden bg-iron text-cloud">
       <GeoArt variant="horizon" seed={77} className="absolute inset-0 size-full opacity-40" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-gunmetal via-gunmetal/90 to-gunmetal/40" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-iron via-iron/90 to-iron/40" />
       <Container className="relative py-20 lg:py-28">
         <div className="max-w-3xl" data-reveal>
           <Eyebrow tone="dark">Engage</Eyebrow>
@@ -116,7 +116,7 @@ export function CtaBand({
 export function EnvironmentBanner() {
   if (!showDrafts) return null;
   return (
-    <aside aria-label="Environment notice" className="bg-[#c9a227] px-4 py-1.5 text-center font-mono text-[0.6875rem] tracking-wide text-obsidian">
+    <aside aria-label="Environment notice" className="bg-[#c9a227] px-4 py-1.5 text-center font-mono text-[0.6875rem] tracking-wide text-graphite">
       {siteEnv.toUpperCase()} PREVIEW · Not for publication · Not indexed
     </aside>
   );

@@ -62,10 +62,10 @@ export default function AboutPage() {
               { k: "Mission", v: company.mission },
               { k: "Vision", v: company.vision },
             ].map((m) => (
-              <div key={m.k} className="bg-obsidian p-8 sm:p-12" data-reveal>
+              <div key={m.k} className="bg-graphite p-8 sm:p-12" data-reveal>
                 <Monogram className="size-7 text-steel" />
-                <h2 className="mt-10 eyebrow text-olive">{m.k}</h2>
-                <p className="text-display-sm mt-5 text-ivory">{m.v}</p>
+                <h2 className="mt-10 eyebrow text-signal">{m.k}</h2>
+                <p className="text-display-sm mt-5 text-cloud">{m.v}</p>
               </div>
             ))}
           </div>
@@ -84,7 +84,7 @@ export default function AboutPage() {
           <ol className="mt-14 divide-y divide-line-light border-y border-line-light">
             {company.strategicPriorities.map((p, i) => (
               <li key={p.title} className="grid gap-3 py-7 sm:grid-cols-[5rem_1fr_1.4fr] sm:gap-8" data-reveal>
-                <span className="font-display text-sm text-olive-deep tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-sm text-cobalt tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-display text-xl font-medium tracking-tight">{p.title}</h3>
                 <p className="text-slate">{p.text}</p>
               </li>
@@ -94,13 +94,13 @@ export default function AboutPage() {
       </Section>
 
       {/* Values */}
-      <Section tone="paper">
+      <Section tone="mist">
         <Container>
           <SectionHeader number="05" eyebrow="Corporate Values" title="The standards behind every engagement." />
           <div className="mt-14 grid gap-px bg-line-light sm:grid-cols-2 lg:grid-cols-5">
             {company.values.map((v) => (
-              <div key={v.title} className="bg-paper p-7" data-reveal>
-                <span aria-hidden className="block size-2.5 bg-olive-deep" />
+              <div key={v.title} className="bg-mist p-7" data-reveal>
+                <span aria-hidden className="block size-2.5 bg-cobalt" />
                 <h3 className="mt-8 font-display text-xl font-medium tracking-tight">{v.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{v.text}</p>
               </div>
@@ -118,7 +118,7 @@ export default function AboutPage() {
               {company.leadership.map((l) => (
                 <li key={l.name}>
                   <h3 className="font-display text-xl font-medium">{l.name}</h3>
-                  <p className="text-olive-deep">{l.role}</p>
+                  <p className="text-cobalt">{l.role}</p>
                   <p className="mt-3 text-slate">{l.bio}</p>
                 </li>
               ))}
@@ -154,7 +154,7 @@ export default function AboutPage() {
           <Eyebrow number="08">Company Information</Eyebrow>
           <dl className="mt-8 grid gap-px border border-line-light bg-line-light sm:grid-cols-2 lg:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.label} className="bg-ivory p-6">
+              <div key={f.label} className="bg-cloud p-6">
                 <dt className="text-sm text-slate">{f.label}</dt>
                 <dd className="mt-1 font-medium">{f.value}</dd>
               </div>

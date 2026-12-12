@@ -31,12 +31,12 @@ export default function SectorsPage() {
             <Link
               key={s.slug}
               href={`/sectors/${s.slug}`}
-              className="group grid overflow-hidden border border-line-light bg-ivory transition-colors hover:border-obsidian md:grid-cols-2"
+              className="group grid overflow-hidden border border-line-light bg-cloud transition-colors hover:border-graphite md:grid-cols-2"
               data-reveal
             >
               <Visual visual={s.visual} className={cn("aspect-[16/9] md:aspect-auto md:min-h-80", i % 2 === 1 && "md:order-2")} />
               <div className="flex flex-col justify-center p-8 lg:p-14">
-                <span className="font-display text-sm text-olive-deep tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-sm text-cobalt tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="text-display-sm mt-3">{s.title}</h2>
                 <p className="mt-4 text-slate">{s.summary}</p>
                 <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium">

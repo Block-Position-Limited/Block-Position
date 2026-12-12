@@ -46,17 +46,17 @@ export default function HomePage() {
   return (
     <>
       {/* ───────────── Hero ───────────── */}
-      <section className="relative isolate overflow-hidden bg-obsidian text-ivory">
+      <section className="relative isolate overflow-hidden bg-graphite text-cloud">
         <GeoArt variant="city" seed={14} className="absolute inset-0 -z-10 size-full opacity-90 lg:left-[30%] lg:w-[70%]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/10" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-obsidian via-transparent to-transparent" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-graphite via-graphite/85 to-graphite/10" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-graphite via-transparent to-transparent" />
         <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[60%] overflow-hidden lg:block">
-          <div className="bp-scan h-px w-full bg-gradient-to-r from-transparent via-olive/70 to-transparent" />
+          <div className="bp-scan h-px w-full bg-gradient-to-r from-transparent via-signal/70 to-transparent" />
         </div>
         <Container className="flex min-h-[calc(100svh-5rem)] flex-col justify-end pt-24 pb-12 lg:pt-32">
           <div className="max-w-4xl">
-            <p className="eyebrow bp-rise flex items-center gap-3 text-olive">
-              <span aria-hidden className="inline-block size-2 bg-olive" />
+            <p className="eyebrow bp-rise flex items-center gap-3 text-signal">
+              <span aria-hidden className="inline-block size-2 bg-signal" />
               {company.proposition}
             </p>
             <h1 className="text-display-xl bp-rise mt-8" style={{ animationDelay: "80ms" }}>
@@ -75,12 +75,12 @@ export default function HomePage() {
           <div className="mt-20 grid gap-6 border-t border-line-dark pt-6 text-sm text-steel sm:grid-cols-3 lg:mt-28">
             {company.introduction.pillars.map((p) => (
               <div key={p.title} className="flex items-start gap-3">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 bg-olive" />
-                <p><span className="text-ivory">{p.title}.</span> {p.text}</p>
+                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 bg-signal" />
+                <p><span className="text-cloud">{p.title}.</span> {p.text}</p>
               </div>
             ))}
           </div>
-          <a href="#introduction" className="mt-10 hidden items-center gap-2 self-start text-xs tracking-[0.18em] text-steel-dim uppercase hover:text-ivory lg:inline-flex">
+          <a href="#introduction" className="mt-10 hidden items-center gap-2 self-start text-xs tracking-[0.18em] text-steel-dim uppercase hover:text-cloud lg:inline-flex">
             <ArrowDown aria-hidden className="size-3.5" /> Scroll
           </a>
         </Container>
@@ -106,7 +106,7 @@ export default function HomePage() {
               <div key={p.title} className={cn("relative p-8 lg:p-10", i > 0 && "border-t border-line-light sm:border-t-0 sm:border-l")}>
                 <div aria-hidden className="flex gap-1">
                   {[0, 1, 2].map((k) => (
-                    <span key={k} className={cn("size-3", k === i ? "bg-olive-deep" : "bg-obsidian/12")} />
+                    <span key={k} className={cn("size-3", k === i ? "bg-cobalt" : "bg-graphite/12")} />
                   ))}
                 </div>
                 <h3 className="mt-8 font-display text-xl font-medium tracking-tight">{p.title}</h3>
@@ -143,7 +143,7 @@ export default function HomePage() {
       </Section>
 
       {/* ───────────── 03 Products & Systems ───────────── */}
-      <Section tone="paper">
+      <Section tone="mist">
         <Container>
           <SectionHeader
             number="03"
@@ -187,11 +187,11 @@ export default function HomePage() {
           />
           <DraftMarker approvalRef={approach.approvalRef} className="mt-8" />
           <ol className="relative mt-16 grid gap-10 md:grid-cols-5 md:gap-6">
-            <span aria-hidden className="absolute top-[7px] right-0 left-0 hidden h-px bg-obsidian/15 md:block" />
+            <span aria-hidden className="absolute top-[7px] right-0 left-0 hidden h-px bg-graphite/15 md:block" />
             {approach.steps.map((s, i) => (
               <li key={s.number} className="relative" data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
-                <span aria-hidden className={cn("relative block size-3.5 border-2 border-ivory outline outline-obsidian/30", i === 0 ? "bg-olive-deep" : "bg-obsidian")} />
-                <p className="mt-6 font-display text-sm text-olive-deep tabular-nums">{s.number}</p>
+                <span aria-hidden className={cn("relative block size-3.5 border-2 border-cloud outline outline-graphite/30", i === 0 ? "bg-cobalt" : "bg-graphite")} />
+                <p className="mt-6 font-display text-sm text-cobalt tabular-nums">{s.number}</p>
                 <h3 className="mt-2 font-display text-lg font-medium tracking-tight">{s.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{s.text}</p>
               </li>
@@ -201,7 +201,7 @@ export default function HomePage() {
       </Section>
 
       {/* ───────────── 06 Technology & Partnerships ───────────── */}
-      <section className="relative overflow-hidden bg-obsidian text-ivory">
+      <section className="relative overflow-hidden bg-graphite text-cloud">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-80 lg:min-h-[40rem]">
             <GeoArt variant="core" seed={8} className="absolute inset-0 size-full" />
@@ -225,7 +225,7 @@ export default function HomePage() {
       </section>
 
       {/* ───────────── 07 Corporate responsibility ───────────── */}
-      <Section tone="paper">
+      <Section tone="mist">
         <Container>
           <SectionHeader
             number="07"
@@ -237,8 +237,8 @@ export default function HomePage() {
           <DraftMarker label="Policy statements: legal approval required" approvalRef="AR-060 to AR-068" className="mt-8" />
           <div className="mt-14 grid gap-px bg-line-light sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p) => (
-              <div key={p.slug} className="bg-paper p-8" data-reveal>
-                <span aria-hidden className="block h-0.5 w-8 bg-olive-deep" />
+              <div key={p.slug} className="bg-mist p-8" data-reveal>
+                <span aria-hidden className="block h-0.5 w-8 bg-cobalt" />
                 <h3 className="mt-6 font-display text-lg font-medium tracking-tight">{p.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{p.statement}</p>
               </div>

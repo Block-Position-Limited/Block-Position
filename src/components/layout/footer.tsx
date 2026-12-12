@@ -19,7 +19,7 @@ export function Footer() {
   const { contact, social } = company;
 
   return (
-    <footer className="bg-obsidian text-ivory" aria-labelledby="footer-heading">
+    <footer className="bg-graphite text-cloud" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">Footer</h2>
       <Container className="border-t border-line-dark pt-16 pb-10 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
@@ -30,18 +30,18 @@ export function Footer() {
             </p>
             <div className="mt-8 space-y-2 text-[0.9375rem]">
               {contact.email && (
-                <p><a className="text-ivory hover:text-olive" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+                <p><a className="text-cloud hover:text-signal" href={`mailto:${contact.email}`}>{contact.email}</a></p>
               )}
               {contact.phone && (
-                <p><a className="text-ivory hover:text-olive" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></p>
+                <p><a className="text-cloud hover:text-signal" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></p>
               )}
               {contact.offices.map((o) => (
-                <p key={o.label} className="text-steel"><span className="text-ivory">{o.label}:</span> {o.address}</p>
+                <p key={o.label} className="text-steel"><span className="text-cloud">{o.label}:</span> {o.address}</p>
               ))}
             </div>
-            <div className="mt-8 border-l-2 border-olive pl-4">
+            <div className="mt-8 border-l-2 border-signal pl-4">
               <p className="text-sm text-steel">Partnership enquiries from technology providers and manufacturers are welcome.</p>
-              <Link href="/partnerships" className="mt-2 inline-block text-sm font-medium text-ivory underline decoration-olive underline-offset-4 hover:decoration-ivory">
+              <Link href="/partnerships" className="mt-2 inline-block text-sm font-medium text-cloud underline decoration-signal underline-offset-4 hover:decoration-cloud">
                 Partnership information
               </Link>
             </div>
@@ -53,7 +53,7 @@ export function Footer() {
                 <ul className="mt-5 space-y-3">
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="text-[0.9375rem] text-steel transition-colors hover:text-ivory">{l.label}</Link>
+                      <Link href={l.href} className="text-[0.9375rem] text-steel transition-colors hover:text-cloud">{l.label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -71,10 +71,10 @@ export function Footer() {
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalNav.map((l) => (
-              <li key={l.href}><Link href={l.href} className="hover:text-ivory">{l.label}</Link></li>
+              <li key={l.href}><Link href={l.href} className="hover:text-cloud">{l.label}</Link></li>
             ))}
             {social.map((s) => (
-              <li key={s.href}><a href={s.href} className="hover:text-ivory" rel="noopener noreferrer" target="_blank">{s.label}</a></li>
+              <li key={s.href}><a href={s.href} className="hover:text-cloud" rel="noopener noreferrer" target="_blank">{s.label}</a></li>
             ))}
           </ul>
         </div>

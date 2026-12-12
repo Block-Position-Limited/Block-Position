@@ -79,8 +79,8 @@ export function Header({
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-50 border-b text-ivory transition-colors duration-300",
-        scrolled || open ? "border-line-dark bg-obsidian/95 backdrop-blur-md" : "border-transparent bg-obsidian",
+        "sticky top-0 z-50 border-b text-cloud transition-colors duration-300",
+        scrolled || open ? "border-line-dark bg-graphite/95 backdrop-blur-md" : "border-transparent bg-graphite",
       )}
       onMouseLeave={() => open && hoverOpen(null)}
     >
@@ -109,8 +109,8 @@ export function Header({
                         aria-controls={panelId}
                         onClick={() => setOpen(open === key ? null : key)}
                         className={cn(
-                          "flex items-center gap-1.5 px-3 py-2 text-[0.875rem] transition-colors hover:text-ivory",
-                          active || open === key ? "text-ivory" : "text-steel",
+                          "flex items-center gap-1.5 px-3 py-2 text-[0.875rem] transition-colors hover:text-cloud",
+                          active || open === key ? "text-cloud" : "text-steel",
                         )}
                       >
                         {item.label}
@@ -124,7 +124,7 @@ export function Header({
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={cn("block px-3 py-2 text-[0.875rem] transition-colors hover:text-ivory", active ? "text-ivory" : "text-steel")}
+                      className={cn("block px-3 py-2 text-[0.875rem] transition-colors hover:text-cloud", active ? "text-cloud" : "text-steel")}
                     >
                       {item.label}
                     </Link>
@@ -137,14 +137,14 @@ export function Header({
         <div className="flex items-center gap-3">
           <Link
             href={cta.href}
-            className="hidden min-h-11 items-center gap-2 bg-olive px-5 text-[0.875rem] font-medium text-obsidian transition-colors hover:bg-[#9aa891] md:inline-flex"
+            className="hidden min-h-11 items-center gap-2 bg-cobalt px-5 text-[0.875rem] font-medium text-cloud transition-colors hover:bg-cobalt-dark md:inline-flex"
           >
             {cta.label}
             <ArrowRight aria-hidden className="size-4" />
           </Link>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center border border-line-dark text-ivory xl:hidden"
+            className="inline-flex size-11 items-center justify-center border border-line-dark text-cloud xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls={`${baseId}-mobile`}
             onClick={() => setMobileOpen(true)}
@@ -165,24 +165,24 @@ export function Header({
             id={`${baseId}-${key}`}
             hidden={open !== key}
             onMouseEnter={() => hoverOpen(key)}
-            className="absolute inset-x-0 top-full hidden border-b border-line-dark bg-obsidian xl:block"
+            className="absolute inset-x-0 top-full hidden border-b border-line-dark bg-graphite xl:block"
           >
             <div className="mx-auto grid max-w-[88rem] grid-cols-12 gap-10 px-12 py-12">
               <div className="col-span-3 border-r border-line-dark pr-10">
-                <p className="eyebrow text-olive">{navItem.label}</p>
+                <p className="eyebrow text-signal">{navItem.label}</p>
                 <p className="mt-5 text-[0.9375rem] leading-relaxed text-steel">{panel.intro}</p>
-                <Link href={navItem.href} className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-ivory">
-                  <span className="border-b border-olive/60 pb-0.5 group-hover:border-olive">View all {navItem.label.toLowerCase()}</span>
+                <Link href={navItem.href} className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-cloud">
+                  <span className="border-b border-signal/60 pb-0.5 group-hover:border-signal">View all {navItem.label.toLowerCase()}</span>
                   <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
               <ul className="col-span-9 grid grid-cols-3 gap-x-8 gap-y-2">
                 {panel.items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="group block border-t border-line-dark py-5 transition-colors hover:border-olive">
+                    <Link href={item.href} className="group block border-t border-line-dark py-5 transition-colors hover:border-signal">
                       <span className="flex items-baseline gap-3">
                         {item.number && <span className="font-display text-xs text-steel-dim tabular-nums">{item.number}</span>}
-                        <span className="font-display text-[1.0625rem] font-medium text-ivory group-hover:text-white">{item.title}</span>
+                        <span className="font-display text-[1.0625rem] font-medium text-cloud group-hover:text-white">{item.title}</span>
                       </span>
                       <span className="mt-2 line-clamp-2 block text-sm leading-relaxed text-steel">{item.summary}</span>
                     </Link>
@@ -265,7 +265,7 @@ function MobileNav({
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
-      className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-obsidian text-ivory xl:hidden"
+      className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-graphite text-cloud xl:hidden"
     >
       <div className="flex h-18 shrink-0 items-center justify-between border-b border-line-dark px-5 sm:px-8">
         <Logo className="h-7" />
@@ -299,13 +299,13 @@ function MobileNav({
                   </button>
                   <ul id={`${id}-${key}`} hidden={!isOpen} className="space-y-1 pb-5">
                     <li>
-                      <Link href={item.href} className="block py-2 text-[0.9375rem] font-medium text-olive">
+                      <Link href={item.href} className="block py-2 text-[0.9375rem] font-medium text-signal">
                         All {item.label.toLowerCase()}
                       </Link>
                     </li>
                     {mega[key].items.map((m) => (
                       <li key={m.href}>
-                        <Link href={m.href} className="block py-2 text-[0.9375rem] text-steel hover:text-ivory">
+                        <Link href={m.href} className="block py-2 text-[0.9375rem] text-steel hover:text-cloud">
                           {m.title}
                         </Link>
                       </li>
@@ -319,7 +319,7 @@ function MobileNav({
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="block py-4 font-display text-xl aria-[current=page]:text-olive"
+                  className="block py-4 font-display text-xl aria-[current=page]:text-signal"
                 >
                   {item.label}
                 </Link>
@@ -329,7 +329,7 @@ function MobileNav({
         </ul>
         <Link
           href={cta.href}
-          className="mt-8 flex min-h-12 items-center justify-center gap-2 bg-olive px-5 font-medium text-obsidian"
+          className="mt-8 flex min-h-12 items-center justify-center gap-2 bg-cobalt px-5 font-medium text-cloud"
         >
           {cta.label}
           <ArrowRight aria-hidden className="size-4" />

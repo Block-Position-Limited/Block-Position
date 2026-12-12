@@ -7,21 +7,22 @@
    ========================================================================== */
 
 @theme {
-  /* Core palette (brief) */
-  --color-obsidian: #0b1119;
-  --color-gunmetal: #1f2b38;
-  --color-olive: #899780;
-  --color-steel: #a6adb5;
-  --color-ivory: #f3f2ee;
+  /* Core palette: Graphite and Cobalt (v2.0, December 2026) */
+  --color-graphite: #16181d; /* primary dark: neutral, no blue cast */
+  --color-iron: #2a2e36; /* secondary dark surface */
+  --color-cobalt: #1d4ed8; /* brand colour; accent text and marks on light (6.7:1 on white) */
+  --color-signal: #5b8cff; /* cobalt for text and marks on dark (5.6:1 on graphite) */
+  --color-steel: #a6adb5; /* secondary text on dark (7.8:1 on graphite) */
+  --color-cloud: #ffffff; /* primary light surface; text on dark */
 
-  /* Refinements added during design (accessibility-driven) */
-  --color-obsidian-2: #111923; /* raised surface on obsidian */
-  --color-olive-deep: #56624f; /* olive for text/marks on light (5.8:1 on ivory) */
-  --color-slate: #4b5663; /* muted body text on light (6.7:1 on ivory) */
-  --color-steel-dim: #7d8691; /* tertiary text on obsidian only (5.1:1) */
-  --color-paper: #e7e6e0; /* secondary light surface */
+  /* Supporting tones (accessibility-driven) */
+  --color-graphite-2: #1e2128; /* raised surface on graphite */
+  --color-cobalt-dark: #1e40af; /* cobalt hover and pressed states */
+  --color-slate: #4b5563; /* muted body text on light (7.6:1 on white) */
+  --color-steel-dim: #7d8691; /* tertiary text on graphite only (4.8:1) */
+  --color-mist: #f5f7fa; /* secondary light surface */
   --color-line-dark: rgb(166 173 181 / 0.16);
-  --color-line-light: rgb(11 17 25 / 0.12);
+  --color-line-light: rgb(22 24 29 / 0.12);
 
   --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -38,7 +39,7 @@
     scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-ivory text-obsidian font-sans antialiased;
+    @apply bg-cloud text-graphite font-sans antialiased;
     font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
@@ -54,15 +55,15 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-olive);
-    color: var(--color-obsidian);
+    background: var(--color-cobalt);
+    color: var(--color-cloud);
   }
   :focus-visible {
-    outline: 2px solid var(--color-olive);
+    outline: 2px solid var(--color-signal);
     outline-offset: 3px;
   }
   .surface-light :focus-visible {
-    outline-color: var(--color-olive-deep);
+    outline-color: var(--color-cobalt);
   }
 }
 
@@ -112,8 +113,8 @@
 }
 @utility bg-grid-light {
   background-image:
-    linear-gradient(to right, rgb(11 17 25 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(11 17 25 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(22 24 29 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(22 24 29 / 0.05) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
@@ -205,10 +206,10 @@
   line-height: 1.75;
 }
 .prose-bp h2 {
-  @apply text-display-sm text-obsidian mt-14 mb-4;
+  @apply text-display-sm text-graphite mt-14 mb-4;
 }
 .prose-bp h3 {
-  @apply text-xl font-medium text-obsidian mt-10 mb-3;
+  @apply text-xl font-medium text-graphite mt-10 mb-3;
 }
 .prose-bp p {
   @apply mb-5;
@@ -221,11 +222,11 @@
 }
 .prose-bp ul li::before {
   content: "";
-  @apply bg-olive-deep absolute top-[0.7em] left-0 size-2;
+  @apply bg-cobalt absolute top-[0.7em] left-0 size-2;
 }
 .prose-bp a {
-  @apply text-obsidian decoration-olive-deep underline underline-offset-4;
+  @apply text-graphite decoration-cobalt underline underline-offset-4;
 }
 .prose-bp strong {
-  @apply text-obsidian font-semibold;
+  @apply text-graphite font-semibold;
 }

@@ -34,20 +34,20 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
 
   return (
     <>
-      <section className="bg-obsidian text-ivory">
+      <section className="bg-graphite text-cloud">
         <Container className="pt-10 pb-16 lg:pt-12 lg:pb-20">
           <Breadcrumbs items={[{ label: "Insights", href: "/insights" }, { label: a.title, href: `/insights/${a.slug}` }]} />
           <div className="mt-14 max-w-4xl">
             <div className="flex flex-wrap items-center gap-4">
               {cat && (
-                <Link href={`/insights/category/${cat.slug}`} className="eyebrow text-olive hover:text-ivory">{cat.title}</Link>
+                <Link href={`/insights/category/${cat.slug}`} className="eyebrow text-signal hover:text-cloud">{cat.title}</Link>
               )}
               <time dateTime={a.date} className="text-sm text-steel">{formatDate(a.date)}</time>
               {!a.published && <DraftMarker label="Draft article: unpublished, not indexed" />}
             </div>
             <h1 className="text-display-lg bp-rise mt-6">{a.title}</h1>
             <p className="text-lead mt-6 max-w-3xl text-steel">{a.excerpt}</p>
-            {a.author && <p className="mt-8 text-sm text-steel">By <span className="text-ivory">{a.author.name}</span>, {a.author.role}</p>}
+            {a.author && <p className="mt-8 text-sm text-steel">By <span className="text-cloud">{a.author.name}</span>, {a.author.role}</p>}
           </div>
         </Container>
         <Container>
@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
                 case "h2": return <h2 key={i}>{b.text}</h2>;
                 case "h3": return <h3 key={i}>{b.text}</h3>;
                 case "ul": return <ul key={i}>{b.items.map((it) => <li key={it}>{it}</li>)}</ul>;
-                case "quote": return <blockquote key={i} className="my-10 border-l-2 border-olive-deep pl-6 font-display text-2xl text-obsidian">{b.text}</blockquote>;
+                case "quote": return <blockquote key={i} className="my-10 border-l-2 border-cobalt pl-6 font-display text-2xl text-graphite">{b.text}</blockquote>;
                 default: return <p key={i}>{b.text}</p>;
               }
             })}
@@ -72,7 +72,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
       </Section>
 
       {related.length > 0 && (
-        <Section tone="paper">
+        <Section tone="mist">
           <Container>
             <Eyebrow>Related Insights</Eyebrow>
             <div className="mt-10 grid gap-10 md:grid-cols-3">

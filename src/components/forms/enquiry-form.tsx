@@ -152,12 +152,12 @@ export function EnquiryForm({
   if (status === "success") {
     return (
       <div className="border border-line-light bg-white p-8 sm:p-10" role="status">
-        <CheckCircle2 aria-hidden className="size-8 text-olive-deep" />
+        <CheckCircle2 aria-hidden className="size-8 text-cobalt" />
         <h3 ref={resultRef} tabIndex={-1} className="mt-6 font-display text-2xl font-medium tracking-tight outline-none">
           Thank you. Your enquiry has been received.
         </h3>
         <p className="mt-4 text-slate">
-          Your reference is <strong className="font-mono text-obsidian">{reference}</strong>. Please quote it in any
+          Your reference is <strong className="font-mono text-graphite">{reference}</strong>. Please quote it in any
           related correspondence. A member of our team will review your enquiry and respond to the email address you provided.
         </p>
         <Link href="/" className="mt-8 inline-flex items-center gap-2 text-sm font-medium">
@@ -171,10 +171,10 @@ export function EnquiryForm({
 
   return (
     <form noValidate onSubmit={onSubmit} aria-describedby={id("notice")} className="space-y-8">
-      <div id={id("notice")} className="flex gap-4 border-l-2 border-olive-deep bg-paper p-5 text-sm leading-relaxed text-slate">
-        <ShieldAlert aria-hidden className="mt-0.5 size-5 shrink-0 text-olive-deep" />
+      <div id={id("notice")} className="flex gap-4 border-l-2 border-cobalt bg-mist p-5 text-sm leading-relaxed text-slate">
+        <ShieldAlert aria-hidden className="mt-0.5 size-5 shrink-0 text-cobalt" />
         <p>
-          <strong className="text-obsidian">Please do not submit confidential, classified or sensitive information</strong>{" "}
+          <strong className="text-graphite">Please do not submit confidential, classified or sensitive information</strong>{" "}
           through this form. Describe your requirement at a general level and we will agree a secure channel for any
           further detail.
         </p>
@@ -271,11 +271,11 @@ export function EnquiryForm({
             required
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? `${id("consent")}-error` : undefined}
-            className="mt-1 size-5 shrink-0 accent-obsidian"
+            className="mt-1 size-5 shrink-0 accent-graphite"
           />
           <label htmlFor={id("consent")} className="text-sm leading-relaxed text-slate">
             I have read the{" "}
-            <Link href="/privacy-policy" className="text-obsidian underline underline-offset-2">privacy policy</Link>{" "}
+            <Link href="/privacy-policy" className="text-graphite underline underline-offset-2">privacy policy</Link>{" "}
             and understand how my details will be used to respond to this enquiry.<span className="text-[#a1271b]"> *</span>
           </label>
         </div>
@@ -300,7 +300,7 @@ export function EnquiryForm({
           type="submit"
           disabled={status === "submitting"}
           aria-busy={status === "submitting"}
-          className="inline-flex min-h-12 items-center gap-3 bg-obsidian px-7 font-medium text-ivory transition-colors hover:bg-gunmetal disabled:cursor-progress disabled:opacity-80"
+          className="inline-flex min-h-12 items-center gap-3 bg-graphite px-7 font-medium text-cloud transition-colors hover:bg-iron disabled:cursor-progress disabled:opacity-80"
         >
           {status === "submitting" ? (
             <>
@@ -322,13 +322,13 @@ export function EnquiryForm({
 
 const inputClass = (error?: string) =>
   cn(
-    "mt-2 block w-full border bg-white px-4 py-3 text-[0.9375rem] text-obsidian transition-colors placeholder:text-slate/70 focus:border-obsidian focus:outline-2 focus:outline-offset-0 focus:outline-olive-deep",
-    error ? "border-[#a1271b]" : "border-obsidian/25 hover:border-obsidian/50",
+    "mt-2 block w-full border bg-white px-4 py-3 text-[0.9375rem] text-graphite transition-colors placeholder:text-slate/70 focus:border-graphite focus:outline-2 focus:outline-offset-0 focus:outline-cobalt",
+    error ? "border-[#a1271b]" : "border-graphite/25 hover:border-graphite/50",
   );
 
 function Label({ htmlFor, required, children }: { htmlFor: string; required?: boolean; children: ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="block text-sm font-medium text-obsidian">
+    <label htmlFor={htmlFor} className="block text-sm font-medium text-graphite">
       {children}
       {required && <span className="text-[#a1271b]"> *</span>}
     </label>
@@ -422,7 +422,7 @@ function SelectField({
         autoComplete={autoComplete}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={cn(inputClass(error), "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><path fill=%22none%22 stroke=%22%230B1119%22 stroke-width=%221.5%22 d=%22M4 6l4 4 4-4%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10")}
+        className={cn(inputClass(error), "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><path fill=%22none%22 stroke=%22%2316181D%22 stroke-width=%221.5%22 d=%22M4 6l4 4 4-4%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10")}
       >
         {children}
       </select>

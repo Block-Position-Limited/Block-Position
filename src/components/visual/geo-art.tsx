@@ -119,7 +119,7 @@ function layout(variant: ArtVariant, seed: number): Box[] {
       break;
     }
   }
-  // Accent: a single positioned block (the brand's olive module)
+  // Accent: a single positioned block (the brand's accent module)
   if (boxes.length) {
     const ranked = boxes.map((b, i) => ({ i, k: b.h + b.z })).sort((a, b) => b.k - a.k);
     const pick = ranked[Math.min(ranked.length - 1, Math.floor(r() * Math.min(4, ranked.length)))];
@@ -171,12 +171,12 @@ export function GeoArt({
     >
       <defs>
         <radialGradient id={`${id}bg`} gradientUnits="userSpaceOnUse" cx={vb.x + vb.w / 2} cy={vb.y + vb.h * 0.38} r={Math.max(vb.w, vb.h) * 0.75}>
-          <stop offset="0" stopColor="#1f2b38" />
-          <stop offset="1" stopColor="#0b1119" />
+          <stop offset="0" stopColor="#2a2e36" />
+          <stop offset="1" stopColor="#16181d" />
         </radialGradient>
         <linearGradient id={`${id}fade`} gradientUnits="userSpaceOnUse" x1="0" y1={vb.y} x2="0" y2={vb.y + vb.h}>
-          <stop offset="0.55" stopColor="#0b1119" stopOpacity="0" />
-          <stop offset="1" stopColor="#0b1119" stopOpacity="0.85" />
+          <stop offset="0.55" stopColor="#16181d" stopOpacity="0" />
+          <stop offset="1" stopColor="#16181d" stopOpacity="0.85" />
         </linearGradient>
         <pattern id={`${id}grid`} width="48" height="48" patternUnits="userSpaceOnUse">
           <path d="M48 0H0V48" fill="none" stroke="#a6adb5" strokeOpacity="0.07" strokeWidth="1" />
@@ -191,8 +191,8 @@ export function GeoArt({
           const left = poly([proj(x, y + d, z), proj(x + w, y + d, z), proj(x + w, y + d, z + h), proj(x, y + d, z + h)]);
           const right = poly([proj(x + w, y, z), proj(x + w, y + d, z), proj(x + w, y + d, z + h), proj(x + w, y, z + h)]);
           const [t, l, rr, s] = b.accent
-            ? ["#a3b09a", "#899780", "#6c785f", "#c7cfc1"]
-            : ["#33424f", "#1d2934", "#141d27", "#a6adb5"];
+            ? ["#4a78ee", "#1d4ed8", "#163fae", "#a5bfff"]
+            : ["#353a43", "#22252c", "#18191e", "#a6adb5"];
           return (
             <g key={i} stroke={s} strokeOpacity={b.accent ? 0.5 : 0.26}>
               <polygon points={left} fill={l} />

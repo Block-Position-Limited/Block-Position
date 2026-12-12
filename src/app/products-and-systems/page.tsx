@@ -31,7 +31,7 @@ export default function ProductsPage() {
         draftRef="AR-030 to AR-035"
       />
 
-      <Section tone="paper">
+      <Section tone="mist">
         <Container>
           <h2 className="sr-only">Product categories</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -46,8 +46,8 @@ export default function ProductsPage() {
           <h2 className="text-display-md mt-6 max-w-3xl">What you see here has been checked.</h2>
           <div className="mt-14 grid gap-px border border-line-light bg-line-light md:grid-cols-3">
             {standards.map((s) => (
-              <div key={s.title} className="bg-ivory p-8" data-reveal>
-                <s.icon aria-hidden className="size-6 text-olive-deep" strokeWidth={1.5} />
+              <div key={s.title} className="bg-cloud p-8" data-reveal>
+                <s.icon aria-hidden className="size-6 text-cobalt" strokeWidth={1.5} />
                 <h3 className="mt-6 font-display text-xl font-medium tracking-tight">{s.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{s.text}</p>
               </div>
