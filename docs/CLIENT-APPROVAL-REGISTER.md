@@ -49,6 +49,7 @@
 | 4 Dec 2026 | AR-005, AR-060–068, AR-070, AR-090 | Victor Sonde (delegated authority) | Written instruction in project chat | Legal pages rewritten for a Nigerian company (NDPA 2023); articles published |
 | 8 Dec 2026 | AR-007, decisions | Victor Sonde (delegated authority) | Outstanding-items form | Company details supplied; enquiries to blockpositionlimited@gmail.com; lawyer review not required; articles dated 6 Dec 2026; product template kept hidden |
 | 4 Dec 2026 | Decisions | Victor Sonde (delegated authority) | Written instruction in project chat | Enquiries to corporate@quantumintel.co (superseded 8 Dec); Vercel Web Analytics on, GA4 later; Victor Sonde or Levi Udoh authorised for DNS changes |
+| 15 Dec 2026 | AR-082 (launch) | Ariyo, Block Position Limited, with Victor Sonde and Levi Udoh | Joint website review | Teal and Signal (v3.0) website and brand approved for production launch; no staging or draft content to appear on the live site |
 | 12 Dec 2026 | AR-081 (palette v3.0) | Ariyo, Block Position Limited, after previewing v2.0 | Instruction relayed by Victor Sonde in project chat | Palette changed to Teal and Signal (v3.0); Graphite and Cobalt (v2.0) superseded before deployment |
 | 12 Dec 2026 | AR-080 (palette) | Block Position Limited request, direction chosen by Victor Sonde (delegated authority) | Written instruction in project chat | Palette changed from Obsidian, Olive and Ivory to Graphite and Cobalt (v2.0) to stand apart from Quantum Intel; logo geometry unchanged |
 | | | | | |

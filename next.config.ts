@@ -11,9 +11,12 @@ import type { NextConfig } from "next";
  */
 
 const isDev = process.env.NODE_ENV !== "production";
-const allowIndexing =
-  process.env.NEXT_PUBLIC_SITE_ENV === "production" &&
-  process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+// Mirrors src/lib/site-config.ts: an unset NEXT_PUBLIC_SITE_ENV follows Vercel's environment.
+const vercelEnv = process.env.NEXT_PUBLIC_VERCEL_ENV ?? process.env.VERCEL_ENV;
+const siteEnv =
+  process.env.NEXT_PUBLIC_SITE_ENV ||
+  (vercelEnv === "production" ? "production" : vercelEnv === "preview" ? "staging" : "development");
+const allowIndexing = siteEnv === "production" && process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
 const turnstileEnabled = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
 
 const csp = [
