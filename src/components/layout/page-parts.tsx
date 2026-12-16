@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ButtonLink, Container, DraftMarker, Eyebrow } from "@/components/ui/primitives";
 import { GeoArt } from "@/components/visual/geo-art";
 import type { Visual as VisualType } from "@/content/types";
-import { absoluteUrl, showDrafts, siteEnv } from "@/lib/site-config";
+import { absoluteUrl } from "@/lib/site-config";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { Visual } from "@/components/visual/visual";
 
@@ -109,15 +109,5 @@ export function CtaBand({
         </div>
       </Container>
     </section>
-  );
-}
-
-/** Thin top bar shown on staging/development only. */
-export function EnvironmentBanner() {
-  if (!showDrafts) return null;
-  return (
-    <aside aria-label="Environment notice" className="bg-[#c9a227] px-4 py-1.5 text-center font-mono text-[0.6875rem] tracking-wide text-ink">
-      {siteEnv.toUpperCase()} PREVIEW · Not for publication · Not indexed
-    </aside>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 
@@ -258,7 +259,9 @@ function MobileNav({
 
   if (!open) return null;
 
-  return (
+  // Portal to <body>: the sticky header gains a backdrop-filter once scrolled, which makes it
+  // the containing block for fixed descendants and would clip this overlay to the header's height.
+  return createPortal(
     <div
       id={id}
       ref={dialogRef}
@@ -335,6 +338,7 @@ function MobileNav({
           <ArrowRight aria-hidden className="size-4" />
         </Link>
       </nav>
-    </div>
+    </div>,
+    document.body,
   );
 }
