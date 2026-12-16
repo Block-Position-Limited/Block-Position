@@ -20,12 +20,16 @@ The endpoint is `POST /api/enquiry` (`src/app/api/enquiry/route.ts`). Delivery i
 - [ ] `BASE_URL=<staging-url> npm run test:forms` (exhausts the rate limit for your IP for 10 minutes)
 
 ## 2. Anti-spam
-Built in: honeypot field, minimum fill time (3s) and maximum form age (12h), same-origin check, 16KB body limit, input sanitisation, rate limits (20 attempts and 5 accepted submissions per IP per 10 minutes), review flags for consumer email domains and link-heavy messages.
-- [ ] **Recommended:** Cloudflare Turnstile. Create a widget for `www.blockposition.com` (+ staging host) and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. The widget and CSP entries activate automatically.
+**Vercel BotID (Basic, free on all plans)** protects `POST /api/enquiry`. It is invisible to visitors and needs no keys. Requests without a valid browser token get a 403 and never reach Resend. The route list and check level live in `src/lib/bot-protection.ts`; the client (`src/instrumentation-client.ts`) and the API route both read them from there.
+- [ ] After deploying, submit the form once in a normal browser (expect success), then run `BASE_URL=https://www.blockposition.com npm run test:forms` (expect the scripted enquiries to be blocked with 403)
+- [ ] Vercel → Settings → Security: keep **Secure Backend Access with OIDC** enabled; BotID needs it. If the check cannot run, enquiries are still delivered but flagged `bot-check-unavailable`
+
+Also built in: honeypot field, minimum fill time (3s) and maximum form age (12h), same-origin check, 16KB body limit, input sanitisation, rate limits (20 attempts and 5 accepted submissions per IP per 10 minutes), review flags for consumer email domains and link-heavy messages.
+- Optional, not in use: Cloudflare Turnstile. To add a visible challenge, create a widget for `www.blockposition.com` (+ staging host) and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. The widget and CSP entries activate automatically.
 
 ## 3. Rate limiting at scale
 The built-in limiter is in-memory per server instance (see KNOWN-LIMITATIONS).
-- [ ] For strict global limits, enable the Vercel Firewall rate-limit rule for `/api/enquiry`, **or** replace `src/lib/rate-limit.ts` with Upstash Redis (`@upstash/ratelimit`); the function signature can stay the same.
+- [ ] For strict global limits, add a Vercel Firewall rate-limit rule for `/api/enquiry` (Firewall → Rules; one rule is included on Hobby; suggested: 10 requests per 10 minutes per IP), **or** replace `src/lib/rate-limit.ts` with Upstash Redis (`@upstash/ratelimit`); the function signature can stay the same.
 
 ## 4. Analytics
 - [x] Decided 4 Dec 2026: Vercel Web Analytics now (already reflected in the privacy policy); GA4 later

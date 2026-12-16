@@ -1,5 +1,7 @@
 import { randomBytes } from "node:crypto";
+import { checkBotId } from "botid/server";
 import { NextResponse, type NextRequest } from "next/server";
+import { BOT_CHECK_LEVEL } from "@/lib/bot-protection";
 import { deliverEnquiry } from "@/lib/enquiry-delivery";
 import { enquirySchema, isFreeMailDomain, type EnquiryResponse } from "@/lib/enquiry-schema";
 import { rateLimit } from "@/lib/rate-limit";
@@ -7,6 +9,7 @@ import { siteUrl } from "@/lib/site-config";
 
 const MAX_BODY_BYTES = 16_000;
 const MIN_FILL_MS = 3_000; // humans take longer than 3s to complete the form
+const BOT_CHECK_TIMEOUT_MS = 5_000;
 const MAX_FORM_AGE_MS = 1000 * 60 * 60 * 12;
 
 const json = (body: EnquiryResponse, status: number, headers?: Record<string, string>) =>
@@ -42,6 +45,27 @@ async function verifyTurnstile(token: string, ip: string) {
   if (!res?.ok) return false;
   const data = (await res.json()) as { success?: boolean };
   return data.success === true;
+}
+
+/**
+ * Vercel BotID: rejects requests that did not come from a genuine browser
+ * session on this site. A missing or forged token is always reported as "bot".
+ * "unavailable" means the check itself could not run (Vercel outage, or the app
+ * is running outside Vercel). Those enquiries are let through and flagged, so
+ * an outage never silently blocks real customers.
+ */
+async function botCheck(): Promise<"human" | "bot" | "unavailable"> {
+  try {
+    const result = await Promise.race([
+      checkBotId({ advancedOptions: { checkLevel: BOT_CHECK_LEVEL } }),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timed out")), BOT_CHECK_TIMEOUT_MS)),
+    ]);
+    if (typeof result.isBot !== "boolean") throw new Error("unexpected BotID response");
+    return result.isBot ? "bot" : "human";
+  } catch (err) {
+    console.error(`[enquiry] bot check unavailable: ${err instanceof Error ? err.message : "unknown"}`);
+    return "unavailable";
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -85,7 +109,7 @@ export async function POST(req: NextRequest) {
       if (!fieldErrors[key]) fieldErrors[key] = issue.message;
     }
     // Honeypot or timing field failures are reported generically.
-    if (fieldErrors.company_url || fieldErrors.startedAt) {
+    if (fieldErrors.company_url || fieldErrors.elapsedMs) {
       return json({ ok: false, error: "Your submission could not be accepted. Please try again." }, 400);
     }
     return json({ ok: false, error: "Please correct the highlighted fields.", fieldErrors }, 422);
@@ -93,9 +117,16 @@ export async function POST(req: NextRequest) {
   const data = parsed.data;
 
   // 5. Bot heuristics.
-  const elapsed = Date.now() - data.startedAt;
-  if (elapsed < MIN_FILL_MS || elapsed > MAX_FORM_AGE_MS) {
+  if (data.elapsedMs < MIN_FILL_MS || data.elapsedMs > MAX_FORM_AGE_MS) {
     return json({ ok: false, error: "Your submission could not be accepted. Please refresh the page and try again." }, 400);
+  }
+  const bot = await botCheck();
+  if (bot === "bot") {
+    console.warn("[enquiry] blocked by bot check");
+    return json(
+      { ok: false, error: "We could not confirm this submission came from a person. Please refresh the page and try again." },
+      403,
+    );
   }
   if (!(await verifyTurnstile(data.turnstileToken, ip))) {
     return json({ ok: false, error: "We could not verify the security check. Please try again." }, 400);
@@ -113,6 +144,7 @@ export async function POST(req: NextRequest) {
 
   // 7. Review flags (informational, passed to the recipient; never shown to the visitor).
   const flags: string[] = [];
+  if (bot === "unavailable") flags.push("bot-check-unavailable");
   if (isFreeMailDomain(data.email)) flags.push("consumer-email-domain");
   if (/(https?:\/\/[^\s]+[\s\S]*){3,}/i.test(data.message)) flags.push("multiple-links");
 

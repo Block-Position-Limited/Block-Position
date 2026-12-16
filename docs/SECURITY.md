@@ -5,6 +5,7 @@
 |---|---|
 | Server-side validation (Zod, authoritative), control-character rejection | `src/lib/enquiry-schema.ts`, `api/enquiry/route.ts` |
 | Same-origin enforcement, JSON-only, 16KB body cap | `api/enquiry/route.ts` |
+| Bot protection: Vercel BotID (invisible, server-verified) | `src/lib/bot-protection.ts`, `src/instrumentation-client.ts`, `api/enquiry/route.ts` |
 | Spam: honeypot, timing, optional Turnstile, review flags | `api/enquiry/route.ts` |
 | Rate limiting (attempts and accepted submissions) | `src/lib/rate-limit.ts` |
 | No credentials in client bundles; delivery code marked `server-only` | `src/lib/enquiry-delivery.ts` |

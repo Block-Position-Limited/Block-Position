@@ -96,7 +96,7 @@ export function EnquiryForm({
       message: String(fd.get("message") ?? ""),
       consent: fd.get("consent") === "on",
       company_url: String(fd.get("company_url") ?? ""),
-      startedAt: startedAt.current,
+      elapsedMs: Math.max(0, Date.now() - startedAt.current),
       turnstileToken: turnstileToken.current,
     };
 

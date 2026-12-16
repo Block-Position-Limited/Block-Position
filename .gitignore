@@ -40,3 +40,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# logs
+*.log
+
+# editor and OS
+.idea/
+Thumbs.db
+Desktop.ini
+
+# local AI and browser-testing tools
+.playwright-mcp/
+.claude/settings.local.json
