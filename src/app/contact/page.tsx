@@ -31,25 +31,25 @@ export default function ContactPage() {
               <Eyebrow>Enquiry Types</Eyebrow>
               <ul className="mt-6 space-y-3 text-slate">
                 {enquiryCategories.map((c) => (
-                  <li key={c.value} className="flex gap-3"><span aria-hidden className="mt-2.5 size-1.5 shrink-0 bg-olive-deep" />{c.label}</li>
+                  <li key={c.value} className="flex gap-3"><span aria-hidden className="mt-2.5 size-1.5 shrink-0 bg-accent" />{c.label}</li>
                 ))}
               </ul>
             </div>
             {(contact.email || contact.phone || contact.offices.length > 0) && (
               <div className="space-y-4 border-t border-line-light pt-8">
                 {contact.email && (
-                  <p className="flex items-center gap-3"><Mail aria-hidden className="size-5 text-olive-deep" /><a href={`mailto:${contact.email}`} className="underline underline-offset-4">{contact.email}</a></p>
+                  <p className="flex items-center gap-3"><Mail aria-hidden className="size-5 text-accent" /><a href={`mailto:${contact.email}`} className="underline underline-offset-4">{contact.email}</a></p>
                 )}
                 {contact.phone && (
-                  <p className="flex items-center gap-3"><Phone aria-hidden className="size-5 text-olive-deep" /><a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></p>
+                  <p className="flex items-center gap-3"><Phone aria-hidden className="size-5 text-accent" /><a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></p>
                 )}
                 {contact.offices.map((o) => (
-                  <p key={o.label} className="flex gap-3"><MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-olive-deep" /><span><strong className="font-medium">{o.label}</strong><br />{o.address}</span></p>
+                  <p key={o.label} className="flex gap-3"><MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" /><span><strong className="font-medium">{o.label}</strong><br />{o.address}</span></p>
                 ))}
               </div>
             )}
             <p className="flex gap-3 border-t border-line-light pt-8 text-sm text-slate">
-              <Clock aria-hidden className="size-5 shrink-0 text-olive-deep" />
+              <Clock aria-hidden className="size-5 shrink-0 text-accent" />
               {contact.responseCommitment}
             </p>
           </aside>

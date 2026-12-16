@@ -43,7 +43,7 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
               <ul className="mt-10 border-t border-line-light">
                 {s.challenges.map((c, i) => (
                   <li key={c} className="flex gap-5 border-b border-line-light py-5" data-reveal>
-                    <span className="font-display text-sm text-olive-deep tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-sm text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-lg">{c}</span>
                   </li>
                 ))}
@@ -68,13 +68,13 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
         </Container>
       </Section>
 
-      <Section tone="paper">
+      <Section tone="mist">
         <Container>
           <SectionHeader number="03" eyebrow="Value to Clients" title="What we aim to bring." />
           <div className="mt-12 grid gap-px border border-line-light bg-line-light md:grid-cols-3">
             {s.value.map((v) => (
-              <div key={v} className="bg-paper p-8" data-reveal>
-                <span aria-hidden className="block h-0.5 w-8 bg-olive-deep" />
+              <div key={v} className="bg-mist p-8" data-reveal>
+                <span aria-hidden className="block h-0.5 w-8 bg-accent" />
                 <p className="mt-6 font-display text-xl font-medium tracking-tight">{v}</p>
               </div>
             ))}

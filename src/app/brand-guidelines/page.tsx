@@ -25,23 +25,23 @@ export const metadata = pageMetadata({
 });
 
 const palette = [
-  { name: "Obsidian", hex: "#0B1119", role: "Primary dark surface, primary text on light", cls: "bg-obsidian text-ivory", pairs: "Ivory 16.9:1" },
-  { name: "Gunmetal", hex: "#1F2B38", role: "Secondary dark surface, CTA bands", cls: "bg-gunmetal text-ivory", pairs: "Ivory 12.8:1" },
-  { name: "Muted Olive", hex: "#899780", role: "Accent, primary buttons on dark, the positioned block", cls: "bg-olive text-obsidian", pairs: "Obsidian 6.1:1. Not for text on light" },
-  { name: "Steel", hex: "#A6ADB5", role: "Secondary text and lines on dark", cls: "bg-steel text-obsidian", pairs: "on Obsidian 8.4:1" },
-  { name: "Warm Ivory", hex: "#F3F2EE", role: "Primary light surface, text on dark", cls: "bg-ivory text-obsidian border border-line-light", pairs: "Obsidian 16.9:1" },
-  { name: "Deep Olive", hex: "#56624F", role: "Added: olive for labels and marks on light", cls: "bg-olive-deep text-ivory", pairs: "on Ivory 5.8:1" },
-  { name: "Slate", hex: "#4B5663", role: "Added: body copy on light", cls: "bg-slate text-ivory", pairs: "on Ivory 6.7:1" },
-  { name: "Paper", hex: "#E7E6E0", role: "Added: secondary light surface", cls: "bg-paper text-obsidian", pairs: "Obsidian 15.2:1" },
+  { name: "Deep Teal", hex: "#0D3B3F", role: "Primary dark surface, primary text on light", cls: "bg-ink text-cloud", pairs: "White 12.3:1" },
+  { name: "Teal", hex: "#134B50", role: "Secondary dark surface, CTA bands", cls: "bg-ink-3 text-cloud", pairs: "White 9.8:1" },
+  { name: "Signal Orange", hex: "#E8612C", role: "Brand colour: the positioned block, fills and graphic marks. Not for small text", cls: "bg-brand text-[#111111]", pairs: "Graphic 3.6:1 on Deep Teal, 3.4:1 on White" },
+  { name: "Burnt Orange", hex: "#C2410C", role: "Buttons, links and labels on light", cls: "bg-accent text-cloud", pairs: "on White 5.2:1; White text on it 5.2:1" },
+  { name: "Ember", hex: "#F79A6B", role: "Labels and marks on dark", cls: "bg-signal text-ink", pairs: "on Deep Teal 5.7:1. Not for text on light" },
+  { name: "White", hex: "#FFFFFF", role: "Primary light surface, text on dark", cls: "bg-cloud text-ink border border-line-light", pairs: "Deep Teal 12.3:1" },
+  { name: "Slate", hex: "#3F5A5D", role: "Body copy on light", cls: "bg-slate text-cloud", pairs: "on White 7.4:1" },
+  { name: "Mist", hex: "#F4F7F6", role: "Secondary light surface", cls: "bg-mist text-ink border border-line-light", pairs: "Deep Teal 11.4:1" },
 ];
 
 const logos = [
-  { file: "block-position-primary-dark.svg", label: "Primary · dark backgrounds", bg: "bg-obsidian", w: 340, h: 48 },
-  { file: "block-position-primary-light.svg", label: "Primary · light backgrounds", bg: "bg-ivory border border-line-light", w: 340, h: 48 },
-  { file: "block-position-secondary-dark.svg", label: "Secondary (stacked) · dark", bg: "bg-obsidian", w: 220, h: 90 },
-  { file: "block-position-secondary-light.svg", label: "Secondary (stacked) · light", bg: "bg-ivory border border-line-light", w: 220, h: 90 },
-  { file: "block-position-monogram-dark.svg", label: "Monogram · dark", bg: "bg-obsidian", w: 72, h: 72 },
-  { file: "block-position-monogram-light.svg", label: "Monogram · light", bg: "bg-ivory border border-line-light", w: 72, h: 72 },
+  { file: "block-position-primary-dark.svg", label: "Primary · dark backgrounds", bg: "bg-ink", w: 340, h: 48 },
+  { file: "block-position-primary-light.svg", label: "Primary · light backgrounds", bg: "bg-cloud border border-line-light", w: 340, h: 48 },
+  { file: "block-position-secondary-dark.svg", label: "Secondary (stacked) · dark", bg: "bg-ink", w: 220, h: 90 },
+  { file: "block-position-secondary-light.svg", label: "Secondary (stacked) · light", bg: "bg-cloud border border-line-light", w: 220, h: 90 },
+  { file: "block-position-monogram-dark.svg", label: "Monogram · dark", bg: "bg-ink", w: 72, h: 72 },
+  { file: "block-position-monogram-light.svg", label: "Monogram · light", bg: "bg-cloud border border-line-light", w: 72, h: 72 },
 ];
 
 const icons = [
@@ -69,16 +69,16 @@ export default function BrandPage() {
             <div>
               <h2 className="text-display-md">The Positioned Block.</h2>
               <div className="mt-6 space-y-4 text-slate">
-                <p>The monogram is a 48-unit square built from three blocks: a stem and two bowls that read as both <strong>B</strong> and <strong>P</strong>. A single olive module locks into the top-right grid position, completing the square.</p>
+                <p>The monogram is a 48-unit square built from three blocks: a stem and two bowls that read as both <strong>B</strong> and <strong>P</strong>. A single orange module locks into the top-right grid position, completing the square.</p>
                 <p>The idea: capability is assembled from precise parts, and position is what turns parts into advantage. The wordmark is set in Space Grotesk Medium with wide tracking for an engineered, institutional voice.</p>
               </div>
               <ul className="mt-8 space-y-2 text-sm text-slate">
-                <li><strong className="text-obsidian">Clear space:</strong> the width of the olive module (⅙ of the mark) on all sides.</li>
-                <li><strong className="text-obsidian">Minimum size:</strong> primary logo 120px wide on screen; monogram 16px.</li>
-                <li><strong className="text-obsidian">Never:</strong> recolour the olive module, rotate, outline, add effects or place on busy imagery.</li>
+                <li><strong className="text-ink">Clear space:</strong> the width of the orange module (⅙ of the mark) on all sides.</li>
+                <li><strong className="text-ink">Minimum size:</strong> primary logo 120px wide on screen; monogram 16px.</li>
+                <li><strong className="text-ink">Never:</strong> recolour the orange module, rotate, outline, add effects or place on busy imagery.</li>
               </ul>
             </div>
-            <div className="flex items-center justify-center bg-obsidian p-12 text-ivory">
+            <div className="flex items-center justify-center bg-ink p-12 text-cloud">
               <Monogram className="size-40" />
             </div>
           </div>
@@ -98,10 +98,10 @@ export default function BrandPage() {
         </Container>
       </Section>
 
-      <Section tone="paper">
+      <Section tone="mist">
         <Container>
           <Eyebrow number="02">Colour System</Eyebrow>
-          <p className="mt-6 max-w-3xl text-slate">The five brief colours are retained. Three supporting tones were added during design so that every text pairing meets WCAG 2.2 AA contrast. Muted Olive fails AA as text on light surfaces, so Deep Olive takes that role.</p>
+          <p className="mt-6 max-w-3xl text-slate">Version 3.0 (December 2026) moves Block Position to Teal and Signal, a palette that is distinct from related brands. Every text pairing meets WCAG 2.2 AA contrast. Signal Orange is the brand mark colour; Burnt Orange carries text and buttons on light surfaces, and Ember does the same job on dark surfaces.</p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {palette.map((c) => (
               <div key={c.hex} className="flex flex-col">
@@ -112,7 +112,7 @@ export default function BrandPage() {
               </div>
             ))}
           </div>
-          <p className="mt-10 text-sm text-slate">Usage: dark (Obsidian) for high-impact sections such as heroes, capabilities and CTAs; light (Ivory, Paper) for editorial reading. Roughly 50/50 across a page, alternating by section.</p>
+          <p className="mt-10 text-sm text-slate">Usage: light-led. White and Mist carry most of the page; Deep Teal is reserved for high-impact sections such as heroes and CTAs. Orange is used sparingly, for actions and the positioned block.</p>
         </Container>
       </Section>
 
@@ -130,7 +130,7 @@ export default function BrandPage() {
               <p className="text-sm text-slate">Body: Inter (variable, 400/500)</p>
               <p className="text-lead mt-3">Lead text sets context with generous line height for comfortable reading on every screen size.</p>
               <p className="mt-4 text-slate">Body text is set at 16–17px with a 1.6–1.75 line height. Labels use Space Grotesk in uppercase with 0.18em tracking.</p>
-              <p className="eyebrow mt-6 text-olive-deep">Eyebrow label · 0.18em tracking</p>
+              <p className="eyebrow mt-6 text-accent">Eyebrow label · 0.18em tracking</p>
               <p className="mt-6 text-sm text-slate">The type scale is fluid (CSS clamp), scaling smoothly from mobile to large desktop without breakpoint jumps.</p>
             </div>
           </div>
@@ -148,7 +148,7 @@ export default function BrandPage() {
           <ul className="mt-10 max-w-3xl space-y-2 text-sm text-steel">
             <li>Square corners throughout: the brand is built from blocks.</li>
             <li>Arrows translate 4px on hover; colour transitions 200ms; reveals 800ms with a precise ease-out curve.</li>
-            <li>Focus: 2px olive outline offset 3px, always visible for keyboard users.</li>
+            <li>Focus: 2px orange outline (Ember on dark, Burnt Orange on light) offset 3px, always visible for keyboard users.</li>
             <li>Motion is removed entirely when the user requests reduced motion.</li>
           </ul>
         </Container>
@@ -160,8 +160,8 @@ export default function BrandPage() {
           <p className="mt-6 max-w-3xl text-slate">Lucide line icons at 1.5px stroke, used sparingly as functional markers, never decoration. No shields-with-crosshairs, flags or camouflage motifs.</p>
           <ul className="mt-10 grid grid-cols-2 gap-px border border-line-light bg-line-light sm:grid-cols-4">
             {icons.map(({ I, n }) => (
-              <li key={n} className="flex flex-col items-start gap-4 bg-ivory p-6">
-                <I aria-hidden className="size-6 text-olive-deep" strokeWidth={1.5} />
+              <li key={n} className="flex flex-col items-start gap-4 bg-cloud p-6">
+                <I aria-hidden className="size-6 text-accent" strokeWidth={1.5} />
                 <span className="text-sm">{n}</span>
               </li>
             ))}
@@ -169,12 +169,12 @@ export default function BrandPage() {
         </Container>
       </Section>
 
-      <Section tone="paper">
+      <Section tone="mist">
         <Container>
           <Eyebrow number="06">Graphic Motifs & Imagery</Eyebrow>
           <div className="mt-6 grid gap-6 text-slate lg:grid-cols-2">
-            <p>Three motifs carry the identity: the <strong className="text-obsidian">positioning grid</strong> (a 72px hairline grid behind dark sections), the <strong className="text-obsidian">positioned block</strong> (a small olive square marking labels and list items), and <strong className="text-obsidian">isometric block compositions</strong>: original generated artworks evoking industrial architecture and infrastructure.</p>
-            <p>Photography direction: industrial architecture, secure infrastructure, equipment, laboratories and training environments, shot with cool, controlled light. All photography receives the same treatment: desaturated, with an obsidian gradient. Conceptual imagery must never be presented as Block Position&rsquo;s own facilities, people or products.</p>
+            <p>Three motifs carry the identity: the <strong className="text-ink">positioning grid</strong> (a 72px hairline grid behind dark sections), the <strong className="text-ink">positioned block</strong> (a small orange square marking labels and list items), and <strong className="text-ink">isometric block compositions</strong>: original generated artworks evoking industrial architecture and infrastructure.</p>
+            <p>Photography direction: industrial architecture, secure infrastructure, equipment, laboratories and training environments, shot with cool, controlled light. All photography receives the same treatment: desaturated, with a deep teal gradient. Conceptual imagery must never be presented as Block Position&rsquo;s own facilities, people or products.</p>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
             {arts.map((a, i) => (
@@ -192,12 +192,12 @@ export default function BrandPage() {
           <Eyebrow number="07">Voice</Eyebrow>
           <h2 className="text-display-md mt-6">Institutional, precise, restrained.</h2>
           <ul className="mt-8 space-y-3 text-slate">
-            <li className="flex gap-3"><ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-olive-deep" />Lead with the client&rsquo;s requirement, not our features.</li>
-            <li className="flex gap-3"><ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-olive-deep" />State only what is true and verifiable. No superlatives, no inflated claims.</li>
-            <li className="flex gap-3"><ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-olive-deep" />Prefer concrete nouns and short sentences. British English.</li>
-            <li className="flex gap-3"><ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-olive-deep" />Discretion is part of the brand: never name clients or engagements without written approval.</li>
+            <li className="flex gap-3"><ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-accent" />Lead with the client&rsquo;s requirement, not our features.</li>
+            <li className="flex gap-3"><ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-accent" />State only what is true and verifiable. No superlatives, no inflated claims.</li>
+            <li className="flex gap-3"><ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-accent" />Prefer concrete nouns and short sentences. British English.</li>
+            <li className="flex gap-3"><ArrowRight aria-hidden className="mt-1 size-4 shrink-0 text-accent" />Discretion is part of the brand: never name clients or engagements without written approval.</li>
           </ul>
-          <div className="mt-12 flex items-center gap-6 bg-obsidian p-8 text-ivory"><Logo className="h-8" /></div>
+          <div className="mt-12 flex items-center gap-6 bg-ink p-8 text-cloud"><Logo className="h-8" /></div>
           <DraftMarker approvalRef="AR-080" className="mt-6" />
         </Container>
       </Section>

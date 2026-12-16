@@ -42,7 +42,7 @@ export default async function CategoryPage({ params }: PageProps<"/products-and-
               <ul className="mt-8 space-y-4">
                 {c.applications.map((a) => (
                   <li key={a} className="flex gap-4 border-b border-line-light pb-4 text-lg">
-                    <span aria-hidden className="mt-2.5 size-2 shrink-0 bg-olive-deep" />{a}
+                    <span aria-hidden className="mt-2.5 size-2 shrink-0 bg-accent" />{a}
                   </li>
                 ))}
               </ul>
@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: PageProps<"/products-and-
               <ol className="mt-6 space-y-3">
                 {c.procurementConsiderations.map((p, i) => (
                   <li key={p} className="flex gap-4">
-                    <span className="font-display text-sm text-olive-deep tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-sm text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     <span>{p}</span>
                   </li>
                 ))}
@@ -63,14 +63,14 @@ export default async function CategoryPage({ params }: PageProps<"/products-and-
         </Container>
       </Section>
 
-      <Section tone="paper">
+      <Section tone="mist">
         <Container>
           <Eyebrow number="03">Products</Eyebrow>
           {products.length > 0 ? (
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/products-and-systems/${c.slug}/${p.slug}`} className="group flex h-full flex-col border border-line-light bg-ivory hover:border-obsidian">
+                  <Link href={`/products-and-systems/${c.slug}/${p.slug}`} className="group flex h-full flex-col border border-line-light bg-cloud hover:border-ink">
                     <Visual visual={{ art: c.visual.art, seed: (c.visual.seed ?? 1) + 5, photo: p.photos[0] }} className="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 100vw" />
                     <div className="flex flex-1 flex-col p-6">
                       {!p.published && <DraftMarker label="Unpublished: template" />}
@@ -83,7 +83,7 @@ export default async function CategoryPage({ params }: PageProps<"/products-and-
               ))}
             </ul>
           ) : (
-            <div className="mt-10 max-w-3xl border-l-2 border-olive-deep pl-6">
+            <div className="mt-10 max-w-3xl border-l-2 border-accent pl-6">
               <h2 className="font-display text-2xl font-medium tracking-tight">Product information on request</h2>
               <p className="mt-3 text-slate">
                 Specific products in this category are presented to institutional and corporate buyers on enquiry, once
@@ -101,7 +101,7 @@ export default async function CategoryPage({ params }: PageProps<"/products-and-
             <ul className="mt-6 flex flex-wrap gap-3">
               {caps.map((cap) => (
                 <li key={cap.slug}>
-                  <Link href={`/capabilities/${cap.slug}`} className="inline-flex items-center gap-2 border border-line-light px-4 py-2.5 text-sm hover:border-obsidian">
+                  <Link href={`/capabilities/${cap.slug}`} className="inline-flex items-center gap-2 border border-line-light px-4 py-2.5 text-sm hover:border-ink">
                     {cap.title} <ArrowRight aria-hidden className="size-3.5" />
                   </Link>
                 </li>

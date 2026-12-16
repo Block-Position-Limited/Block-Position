@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1119",
+  themeColor: "#0D3B3F",
   colorScheme: "light",
 };
 
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-[100] bg-olive px-4 py-3 font-medium text-obsidian focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[100] bg-accent px-4 py-3 font-medium text-cloud focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to main content
         </a>

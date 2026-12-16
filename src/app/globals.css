@@ -7,21 +7,24 @@
    ========================================================================== */
 
 @theme {
-  /* Core palette (brief) */
-  --color-obsidian: #0b1119;
-  --color-gunmetal: #1f2b38;
-  --color-olive: #899780;
-  --color-steel: #a6adb5;
-  --color-ivory: #f3f2ee;
+  /* Core palette: Teal and Signal (v3.0, December 2026).
+     Token names are semantic so a future palette change only edits values here. */
+  --color-ink: #0d3b3f; /* Deep Teal: primary dark surface, text on light */
+  --color-ink-3: #134b50; /* Teal: CTA bands and secondary dark surface */
+  --color-accent: #c2410c; /* Burnt Orange: buttons, links and labels on light (5.2:1 on white) */
+  --color-brand: #e8612c; /* Signal Orange: logo block, fills and graphic marks (not small text) */
+  --color-signal: #f79a6b; /* Ember: labels and marks on dark (5.7:1 on Deep Teal) */
+  --color-steel: #b5cacc; /* secondary text on dark (7.2:1 on Deep Teal) */
+  --color-cloud: #ffffff; /* primary light surface; text on dark */
 
-  /* Refinements added during design (accessibility-driven) */
-  --color-obsidian-2: #111923; /* raised surface on obsidian */
-  --color-olive-deep: #56624f; /* olive for text/marks on light (5.8:1 on ivory) */
-  --color-slate: #4b5663; /* muted body text on light (6.7:1 on ivory) */
-  --color-steel-dim: #7d8691; /* tertiary text on obsidian only (5.1:1) */
-  --color-paper: #e7e6e0; /* secondary light surface */
-  --color-line-dark: rgb(166 173 181 / 0.16);
-  --color-line-light: rgb(11 17 25 / 0.12);
+  /* Supporting tones (accessibility-driven) */
+  --color-ink-2: #0f4246; /* raised surface on Deep Teal */
+  --color-accent-dark: #9a3412; /* hover and pressed states */
+  --color-slate: #3f5a5d; /* body text on light (7.4:1 on white) */
+  --color-steel-dim: #97b4b7; /* tertiary text, Deep Teal only (5.6:1) */
+  --color-mist: #f4f7f6; /* secondary light surface */
+  --color-line-dark: rgb(181 202 204 / 0.16);
+  --color-line-light: rgb(13 59 63 / 0.12);
 
   --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -38,7 +41,7 @@
     scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-ivory text-obsidian font-sans antialiased;
+    @apply bg-cloud text-ink font-sans antialiased;
     font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
@@ -54,15 +57,15 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-olive);
-    color: var(--color-obsidian);
+    background: var(--color-accent);
+    color: var(--color-cloud);
   }
   :focus-visible {
-    outline: 2px solid var(--color-olive);
+    outline: 2px solid var(--color-signal);
     outline-offset: 3px;
   }
   .surface-light :focus-visible {
-    outline-color: var(--color-olive-deep);
+    outline-color: var(--color-accent);
   }
 }
 
@@ -112,8 +115,8 @@
 }
 @utility bg-grid-light {
   background-image:
-    linear-gradient(to right, rgb(11 17 25 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(11 17 25 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(13 59 63 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(13 59 63 / 0.05) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
@@ -205,10 +208,10 @@
   line-height: 1.75;
 }
 .prose-bp h2 {
-  @apply text-display-sm text-obsidian mt-14 mb-4;
+  @apply text-display-sm text-ink mt-14 mb-4;
 }
 .prose-bp h3 {
-  @apply text-xl font-medium text-obsidian mt-10 mb-3;
+  @apply text-xl font-medium text-ink mt-10 mb-3;
 }
 .prose-bp p {
   @apply mb-5;
@@ -221,11 +224,11 @@
 }
 .prose-bp ul li::before {
   content: "";
-  @apply bg-olive-deep absolute top-[0.7em] left-0 size-2;
+  @apply bg-accent absolute top-[0.7em] left-0 size-2;
 }
 .prose-bp a {
-  @apply text-obsidian decoration-olive-deep underline underline-offset-4;
+  @apply text-ink decoration-accent underline underline-offset-4;
 }
 .prose-bp strong {
-  @apply text-obsidian font-semibold;
+  @apply text-ink font-semibold;
 }

@@ -54,8 +54,8 @@ export const enquirySchema = z
     // ── Anti-spam fields (not shown to people) ──
     /** Honeypot: must be empty. */
     company_url: z.string().max(0).optional().default(""),
-    /** Milliseconds since epoch when the form was first rendered. */
-    startedAt: z.number().int().positive(),
+    /** Time spent on the form in milliseconds. A duration, so a wrong device clock cannot block a visitor. */
+    elapsedMs: z.number().int().nonnegative(),
     /** Cloudflare Turnstile token (required only when Turnstile is configured). */
     turnstileToken: z.string().max(4096).optional().default(""),
   })

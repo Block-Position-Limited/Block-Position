@@ -7,7 +7,7 @@ export function Logo({ className, title = "Block Position" }: { className?: stri
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className={cn("h-8 w-auto", className)} role="img" aria-label={title}>
       <path fill="currentColor" d={LOGO.markBody} />
-      <path className="fill-olive" d={LOGO.markAccent} />
+      <path className="fill-brand" d={LOGO.markAccent} />
       <path fill="currentColor" transform={`translate(${wmX} ${wmY})`} d={LOGO.wordmark} />
     </svg>
   );
@@ -17,7 +17,7 @@ export function Monogram({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={cn("size-8", className)} aria-hidden focusable="false">
       <path fill="currentColor" d={LOGO.markBody} />
-      <path className="fill-olive" d={LOGO.markAccent} />
+      <path className="fill-brand" d={LOGO.markAccent} />
     </svg>
   );
 }

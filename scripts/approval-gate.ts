@@ -63,7 +63,10 @@ const missingFacts = [
   company.contact.offices.length === 0 && "Approved office address",
 ].filter(Boolean) as string[];
 
-const env = process.env.NEXT_PUBLIC_SITE_ENV ?? "development";
+const vercelEnv = process.env.NEXT_PUBLIC_VERCEL_ENV ?? process.env.VERCEL_ENV;
+const env =
+  process.env.NEXT_PUBLIC_SITE_ENV ||
+  (vercelEnv === "production" ? "production" : vercelEnv === "preview" ? "staging" : "development");
 const line = "─".repeat(72);
 console.log(`\n${line}\nBlock Position approval gate  (NEXT_PUBLIC_SITE_ENV=${env})\n${line}`);
 console.log(`Visible content awaiting approval: ${pending.length}`);

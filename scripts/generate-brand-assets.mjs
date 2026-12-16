@@ -19,11 +19,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = (p) => path.join(root, p);
 
 const COLORS = {
-  obsidian: "#0B1119",
-  gunmetal: "#1F2B38",
-  olive: "#899780",
-  steel: "#A6ADB5",
-  ivory: "#F3F2EE",
+  ink: "#0D3B3F",
+  ink3: "#134B50",
+  brand: "#E8612C",
+  steel: "#B5CACC",
+  white: "#FFFFFF",
 };
 
 /* ------------------------------------------------------------------ */
@@ -94,8 +94,8 @@ ${body}
 }
 
 const variants = {
-  dark: { fg: COLORS.ivory, accent: COLORS.olive, bg: COLORS.obsidian, label: "for dark backgrounds" },
-  light: { fg: COLORS.obsidian, accent: COLORS.olive, bg: COLORS.ivory, label: "for light backgrounds" },
+  dark: { fg: COLORS.white, accent: COLORS.brand, bg: COLORS.ink, label: "for dark backgrounds" },
+  light: { fg: COLORS.ink, accent: COLORS.brand, bg: COLORS.white, label: "for light backgrounds" },
   mono: { fg: "#000000", accent: "#000000", bg: null, label: "single colour" },
 };
 
@@ -132,8 +132,8 @@ for (const [name, v] of Object.entries(variants)) {
 
 /* Favicon / app icon: monogram on an obsidian tile */
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="10" fill="${COLORS.obsidian}"/>
-<g transform="translate(14 14) scale(0.75)"><path fill="${COLORS.ivory}" d="${markBodyPath}"/><path fill="${COLORS.olive}" d="${markAccentPath}"/></g>
+<rect width="64" height="64" rx="10" fill="${COLORS.ink}"/>
+<g transform="translate(14 14) scale(0.75)"><path fill="${COLORS.white}" d="${markBodyPath}"/><path fill="${COLORS.brand}" d="${markAccentPath}"/></g>
 </svg>
 `;
 fs.writeFileSync(out("src/app/icon.svg"), icon);

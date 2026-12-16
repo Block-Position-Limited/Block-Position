@@ -42,9 +42,9 @@ export default function PartnershipsPage() {
           />
           <div className="mt-14 grid gap-px border border-line-light bg-line-light md:grid-cols-2">
             {partnershipModels.map((m, i) => (
-              <div key={m.title} className="bg-ivory p-8 lg:p-10" data-reveal>
+              <div key={m.title} className="bg-cloud p-8 lg:p-10" data-reveal>
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-sm text-olive-deep tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-sm text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   <span className="eyebrow text-slate">{m.audience}</span>
                 </div>
                 <h3 className="text-display-sm mt-8">{m.title}</h3>
@@ -64,7 +64,7 @@ export default function PartnershipsPage() {
               <ul className="mt-10 border-t border-line-dark">
                 {partnershipCriteria.map((c) => (
                   <li key={c} className="flex gap-4 border-b border-line-dark py-4 text-steel">
-                    <span aria-hidden className="mt-2 size-2 shrink-0 bg-olive" />{c}
+                    <span aria-hidden className="mt-2 size-2 shrink-0 bg-signal" />{c}
                   </li>
                 ))}
               </ul>
@@ -74,7 +74,7 @@ export default function PartnershipsPage() {
               <ol className="mt-10 space-y-8">
                 {steps.map((p, i) => (
                   <li key={p.t} className="grid grid-cols-[3rem_1fr] gap-4">
-                    <span className="flex size-10 items-center justify-center border border-line-dark font-display text-sm text-olive tabular-nums">{i + 1}</span>
+                    <span className="flex size-10 items-center justify-center border border-line-dark font-display text-sm text-signal tabular-nums">{i + 1}</span>
                     <div>
                       <h3 className="font-display text-lg font-medium">{p.t}</h3>
                       <p className="mt-1 text-steel">{p.d}</p>
@@ -87,7 +87,7 @@ export default function PartnershipsPage() {
         </Container>
       </Section>
 
-      <Section tone="paper" id="enquiry">
+      <Section tone="mist" id="enquiry">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow number="04">Partnership Enquiry</Eyebrow>

@@ -30,8 +30,8 @@ export default function ResponsibilityPage() {
             <ol className="mt-6 space-y-2 text-sm">
               {principles.map((p, i) => (
                 <li key={p.slug}>
-                  <a href={`#${p.slug}`} className="flex gap-3 text-slate hover:text-obsidian">
-                    <span className="font-display text-olive-deep tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <a href={`#${p.slug}`} className="flex gap-3 text-slate hover:text-ink">
+                    <span className="font-display text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     {p.title}
                   </a>
                 </li>
@@ -43,12 +43,12 @@ export default function ResponsibilityPage() {
             <div className="mt-6 divide-y divide-line-light border-y border-line-light">
               {principles.map((p, i) => (
                 <article key={p.slug} id={p.slug} className="scroll-mt-28 py-12" data-reveal>
-                  <span className="font-display text-sm text-olive-deep tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-sm text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="text-display-sm mt-3">{p.title}</h2>
                   <p className="text-lead mt-4 text-slate">{p.statement}</p>
                   <ul className="mt-6 space-y-3">
                     {p.commitments.map((c) => (
-                      <li key={c} className="flex gap-4"><span aria-hidden className="mt-2.5 size-2 shrink-0 bg-olive-deep" />{c}</li>
+                      <li key={c} className="flex gap-4"><span aria-hidden className="mt-2.5 size-2 shrink-0 bg-accent" />{c}</li>
                     ))}
                   </ul>
                 </article>

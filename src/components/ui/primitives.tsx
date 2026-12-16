@@ -9,12 +9,12 @@ export function Container({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12", className)} {...props} />;
 }
 
-type Tone = "dark" | "light" | "paper" | "gunmetal";
+type Tone = "dark" | "light" | "mist" | "band";
 const toneClass: Record<Tone, string> = {
-  dark: "bg-obsidian text-ivory",
-  gunmetal: "bg-gunmetal text-ivory",
-  light: "surface-light bg-ivory text-obsidian",
-  paper: "surface-light bg-paper text-obsidian",
+  dark: "bg-ink text-cloud",
+  band: "bg-ink-3 text-cloud",
+  light: "surface-light bg-cloud text-ink",
+  mist: "surface-light bg-mist text-ink",
 };
 
 export function Section({
@@ -24,7 +24,7 @@ export function Section({
   children,
   ...props
 }: ComponentProps<"section"> & { tone?: Tone; grid?: boolean }) {
-  const dark = tone === "dark" || tone === "gunmetal";
+  const dark = tone === "dark" || tone === "band";
   return (
     <section
       className={cn(
@@ -53,10 +53,10 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <p className={cn("eyebrow flex items-center gap-3", tone === "dark" ? "text-olive" : "text-olive-deep", className)}>
-      <span aria-hidden className={cn("inline-block size-2", tone === "dark" ? "bg-olive" : "bg-olive-deep")} />
+    <p className={cn("eyebrow flex items-center gap-3", tone === "dark" ? "text-signal" : "text-accent", className)}>
+      <span aria-hidden className={cn("inline-block size-2", tone === "dark" ? "bg-signal" : "bg-accent")} />
       {number && <span className="tabular-nums">{number}</span>}
-      {number && <span aria-hidden className={cn("h-px w-6", tone === "dark" ? "bg-steel/40" : "bg-obsidian/25")} />}
+      {number && <span aria-hidden className={cn("h-px w-6", tone === "dark" ? "bg-steel/40" : "bg-ink/25")} />}
       <span>{children}</span>
     </p>
   );
@@ -64,10 +64,10 @@ export function Eyebrow({
 
 type ButtonVariant = "primary" | "secondary" | "ghost-dark" | "dark";
 const buttonClass: Record<ButtonVariant, string> = {
-  primary: "bg-olive text-obsidian hover:bg-[#9aa891] focus-visible:outline-olive",
-  secondary: "border border-steel/40 text-ivory hover:border-ivory hover:bg-ivory/5",
-  "ghost-dark": "border border-obsidian/25 text-obsidian hover:border-obsidian hover:bg-obsidian/5",
-  dark: "bg-obsidian text-ivory hover:bg-gunmetal",
+  primary: "bg-accent text-cloud hover:bg-accent-dark focus-visible:outline-signal",
+  secondary: "border border-steel/40 text-cloud hover:border-cloud hover:bg-cloud/5",
+  "ghost-dark": "border border-ink/25 text-ink hover:border-ink hover:bg-ink/5",
+  dark: "bg-ink text-cloud hover:bg-ink-3",
 };
 
 export function ButtonLink({
@@ -113,12 +113,12 @@ export function TextLink({
       href={href}
       className={cn(
         "group inline-flex items-center gap-2 text-sm font-medium tracking-tight",
-        tone === "dark" ? "text-ivory" : "text-obsidian",
+        tone === "dark" ? "text-cloud" : "text-ink",
         className,
       )}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
-      <span className={cn("border-b pb-0.5 transition-colors", tone === "dark" ? "border-olive/60 group-hover:border-olive" : "border-olive-deep/50 group-hover:border-obsidian")}>
+      <span className={cn("border-b pb-0.5 transition-colors", tone === "dark" ? "border-signal/60 group-hover:border-signal" : "border-accent/50 group-hover:border-ink")}>
         {children}
       </span>
       <Icon aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -144,7 +144,7 @@ export function DraftMarker({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 border border-dashed border-[#c9a227] bg-[#c9a227]/10 px-2 py-1 font-mono text-[0.6875rem] tracking-wide text-[#5c4600] [.bg-obsidian_&]:text-[#e2c25a] [.bg-gunmetal_&]:text-[#e2c25a]",
+        "inline-flex items-center gap-2 border border-dashed border-[#c9a227] bg-[#c9a227]/10 px-2 py-1 font-mono text-[0.6875rem] tracking-wide text-[#5c4600] [.bg-ink_&]:text-[#e2c25a] [.bg-ink-3_&]:text-[#e2c25a]",
         className,
       )}
     >

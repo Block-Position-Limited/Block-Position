@@ -19,23 +19,23 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0B1119",
+          background: "#0D3B3F",
           backgroundImage:
             "linear-gradient(rgba(166,173,181,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(166,173,181,0.07) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
-          color: "#F3F2EE",
+          color: "#FFFFFF",
         }}
       >
         <svg width={width * scale} height={height * scale} viewBox={`0 0 ${width} ${height}`}>
-          <path fill="#F3F2EE" d={LOGO.markBody} />
-          <path fill="#899780" d={LOGO.markAccent} />
-          <path fill="#F3F2EE" transform={`translate(${wmX} ${wmY})`} d={LOGO.wordmark} />
+          <path fill="#FFFFFF" d={LOGO.markBody} />
+          <path fill="#E8612C" d={LOGO.markAccent} />
+          <path fill="#FFFFFF" transform={`translate(${wmX} ${wmY})`} d={LOGO.wordmark} />
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 68, lineHeight: 1.05, letterSpacing: -2 }}>{company.heroHeadline[0]}</div>
-          <div style={{ fontSize: 68, lineHeight: 1.05, letterSpacing: -2, color: "#A6ADB5" }}>{company.heroHeadline[1]}</div>
-          <div style={{ display: "flex", alignItems: "center", marginTop: 36, fontSize: 24, color: "#899780", letterSpacing: 4, textTransform: "uppercase" }}>
-            <div style={{ width: 14, height: 14, background: "#899780", marginRight: 16 }} />
+          <div style={{ fontSize: 68, lineHeight: 1.05, letterSpacing: -2, color: "#B5CACC" }}>{company.heroHeadline[1]}</div>
+          <div style={{ display: "flex", alignItems: "center", marginTop: 36, fontSize: 24, color: "#E8612C", letterSpacing: 4, textTransform: "uppercase" }}>
+            <div style={{ width: 14, height: 14, background: "#E8612C", marginRight: 16 }} />
             {company.proposition}
           </div>
         </div>

@@ -23,7 +23,7 @@ git push -u origin main
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `false` until launch approval, then `true` | `false` |
 | Enquiry delivery (one option) | live provider | test inbox / webhook |
 | `ENQUIRY_ALLOWED_ORIGINS` | — | staging URL(s) if different from the request host |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | recommended | optional |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | leave unset (BotID is used) | leave unset |
 | `NEXT_PUBLIC_ENABLE_ANALYTICS` | `true` (approved 4 Dec 2026) | `false` |
 
 3. **Production builds fail while any visible content is still `proposed`.** This is intentional. Complete approvals first (or, for a rehearsal only, set `APPROVAL_GATE=warn` on a non-public deployment).

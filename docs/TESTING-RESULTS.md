@@ -69,8 +69,7 @@ Additionally: with no delivery provider configured, a valid submission returns *
 `robots.txt` allows crawling with sitemap reference ✅ · `sitemap.xml` lists 29 URLs (no drafts, no brand page) ✅ · security headers present (CSP, HSTS…) ✅ · no `X-Robots-Tag` when indexing is enabled ✅ · staging/preview: `X-Robots-Tag: noindex`, robots disallow, empty sitemap ✅
 
 ## 7. Not yet tested (requires deployment or client input)
-- Real email/CRM delivery (needs credentials)
-- Turnstile challenge (needs keys)
+- BotID verdicts on a live Vercel deployment (locally, verdicts are simulated)
 - Cross-browser manual pass: Safari (macOS/iOS), Firefox, Edge
 - Tablet breakpoints by hand (768–1024px). Layouts are fluid; spot-check recommended
 - Live Core Web Vitals (field data) after launch
