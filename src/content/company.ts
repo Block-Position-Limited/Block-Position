@@ -67,7 +67,7 @@ export const company = {
 
   contact: {
     /** Approved general enquiries address, e.g. "enquiries@blockposition.com". TBC. */
-    email: "blockpositionlimited@gmail.com" as string | null,
+    email: "corporate@blockposition.com" as string | null,
     /** Approved telephone number in international format. TBC. */
     phone: null as string | null,
     /** Approved office address(es) for publication. TBC. */
