@@ -5,7 +5,7 @@ The endpoint is `POST /api/enquiry` (`src/app/api/enquiry/route.ts`). Delivery i
 
 ### Option A: email via Resend
 - [ ] Create a Resend account; add and verify the sending domain (adds DKIM/SPF `TXT` records: **add, do not replace** existing records; coordinate with whoever manages email)
-- [ ] Set `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL=blockpositionlimited@gmail.com` (agreed 8 Dec 2026), `ENQUIRY_FROM_EMAIL` (for example `Block Position Website <website@blockposition.com>`; the sending domain blockposition.com must be verified in Resend)
+- [ ] Set `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL=corporate@blockposition.com` (agreed 8 Dec 2026), `ENQUIRY_FROM_EMAIL` (for example `Block Position Website <website@blockposition.com>`; the sending domain blockposition.com must be verified in Resend)
 - [ ] Enquiries arrive with subject `[BP-YYMMDD-XXXXXX] <Category>: <Organisation>` and `Reply-To` set to the enquirer
 - [ ] In Resend, disable inbound/receiving features that are not needed
 
