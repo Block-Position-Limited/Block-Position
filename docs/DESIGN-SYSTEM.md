@@ -2,16 +2,16 @@
 
 The interactive version is the `/brand-guidelines` page. Tokens live in `src/app/globals.css` (`@theme`).
 
-## Identity concept: "The Positioned Block"
-A 48-unit square monogram built from a stem and two bowls (reading as **B** and **P**), with one orange module locked into the top-right grid position. Capability is assembled from precise parts; position turns parts into advantage.
+## Logo: the Block Mark (v3.1, December 2026)
+The logo was replaced in December 2026 at the request of the Block Position Chairman. Master artwork supplied by Block Position is stored in `brand-source/block-position-logo-2026-12.svg` (Illustrator and PDF originals are held in the brand pack). The colour palette did not change.
 
-- **Primary logo:** horizontal lockup (monogram + `BLOCK POSITION`, Space Grotesk SemiBold, wide tracking, outlined to paths).
-- **Secondary logo:** stacked lockup.
-- **Monogram:** favicon, app icon, small spaces.
-- **Variants:** `-dark` (white with Signal Orange block, on dark), `-light` (Deep Teal with Signal Orange block, on light), `-mono` (single colour), in `public/brand/`.
-- **Clear space:** one accent-module width (⅙ of the mark). **Minimum:** 120px wide (primary), 16px (monogram).
-- Regenerate with `npm run brand:generate`. Geometry is defined at the top of `scripts/generate-brand-assets.mjs`.
-- **All logo concepts require client approval (AR-080).** Before print or signage use, a designer should produce final artwork (CMYK/Pantone values, EPS/PDF) from the approved SVGs and confirm trademark clearance for the name and mark.
+- **Primary logo:** a solid square block mark with interlocking arcs cut into it, beside a heavy two-line wordmark (`BLOCK` / `POSITION`). Use as supplied; do not reset the type or rearrange the lines.
+- **Block mark:** the square on its own, for the favicon, social avatars and small spaces.
+- **Colour rule:** the block mark is always Signal Orange (#E8612C). The wordmark is Deep Teal (#0D3B3F) on light backgrounds and White on dark backgrounds. One-colour (black) versions exist for single-colour print.
+- **Files:** `public/brand/block-position-primary-{light,dark,mono}.svg`, `block-position-monogram-{light,dark,mono}.svg` (block mark), `block-position-favicon.svg`.
+- **Clear space:** a quarter of the block mark's width on all sides. **Minimum:** 140px wide (primary, screen), 35mm (print); 16px (block mark).
+- Regenerate all logo assets with `node scripts/generate-brand-assets.mjs`; it reads the master SVG.
+- The previous "Positioned Block" logo (v1.0 to v3.0) is superseded. The small orange square used for labels and in the isometric artwork remains as a graphic motif.
 
 ## Colour (v3.0, Teal and Signal, December 2026)
 The palette changed in December 2026 at the client's request so that Block Position stands apart from related brands (navy, gold and ivory). The logo geometry did not change. Token names are semantic (`ink`, `accent`, `brand`, `signal`), so a future palette change only edits the values in `src/app/globals.css`.

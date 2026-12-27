@@ -7,7 +7,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const { width, height, wmX, wmY } = LOGO.horizontal;
+  const { width, height } = LOGO;
   const scale = 1.6;
   return new ImageResponse(
     (
@@ -27,9 +27,8 @@ export default function OpengraphImage() {
         }}
       >
         <svg width={width * scale} height={height * scale} viewBox={`0 0 ${width} ${height}`}>
-          <path fill="#FFFFFF" d={LOGO.markBody} />
-          <path fill="#E8612C" d={LOGO.markAccent} />
-          <path fill="#FFFFFF" transform={`translate(${wmX} ${wmY})`} d={LOGO.wordmark} />
+          <path fill="#E8612C" d={LOGO.mark} />
+          <path fill="#FFFFFF" d={LOGO.wordmark} />
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 68, lineHeight: 1.05, letterSpacing: -2 }}>{company.heroHeadline[0]}</div>

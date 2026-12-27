@@ -27,7 +27,7 @@ export const metadata = pageMetadata({
 const palette = [
   { name: "Deep Teal", hex: "#0D3B3F", role: "Primary dark surface, primary text on light", cls: "bg-ink text-cloud", pairs: "White 12.3:1" },
   { name: "Teal", hex: "#134B50", role: "Secondary dark surface, CTA bands", cls: "bg-ink-3 text-cloud", pairs: "White 9.8:1" },
-  { name: "Signal Orange", hex: "#E8612C", role: "Brand colour: the positioned block, fills and graphic marks. Not for small text", cls: "bg-brand text-[#111111]", pairs: "Graphic 3.6:1 on Deep Teal, 3.4:1 on White" },
+  { name: "Signal Orange", hex: "#E8612C", role: "Brand colour: the block mark, fills and graphic marks. Not for small text", cls: "bg-brand text-[#111111]", pairs: "Graphic 3.6:1 on Deep Teal, 3.4:1 on White" },
   { name: "Burnt Orange", hex: "#C2410C", role: "Buttons, links and labels on light", cls: "bg-accent text-cloud", pairs: "on White 5.2:1; White text on it 5.2:1" },
   { name: "Ember", hex: "#F79A6B", role: "Labels and marks on dark", cls: "bg-signal text-ink", pairs: "on Deep Teal 5.7:1. Not for text on light" },
   { name: "White", hex: "#FFFFFF", role: "Primary light surface, text on dark", cls: "bg-cloud text-ink border border-line-light", pairs: "Deep Teal 12.3:1" },
@@ -36,12 +36,10 @@ const palette = [
 ];
 
 const logos = [
-  { file: "block-position-primary-dark.svg", label: "Primary · dark backgrounds", bg: "bg-ink", w: 340, h: 48 },
-  { file: "block-position-primary-light.svg", label: "Primary · light backgrounds", bg: "bg-cloud border border-line-light", w: 340, h: 48 },
-  { file: "block-position-secondary-dark.svg", label: "Secondary (stacked) · dark", bg: "bg-ink", w: 220, h: 90 },
-  { file: "block-position-secondary-light.svg", label: "Secondary (stacked) · light", bg: "bg-cloud border border-line-light", w: 220, h: 90 },
-  { file: "block-position-monogram-dark.svg", label: "Monogram · dark", bg: "bg-ink", w: 72, h: 72 },
-  { file: "block-position-monogram-light.svg", label: "Monogram · light", bg: "bg-cloud border border-line-light", w: 72, h: 72 },
+  { file: "block-position-primary-dark.svg", label: "Primary logo · dark backgrounds", bg: "bg-ink", w: 320, h: 80 },
+  { file: "block-position-primary-light.svg", label: "Primary logo · light backgrounds", bg: "bg-cloud border border-line-light", w: 320, h: 80 },
+  { file: "block-position-monogram-dark.svg", label: "Block mark · dark backgrounds", bg: "bg-ink", w: 80, h: 80 },
+  { file: "block-position-monogram-light.svg", label: "Block mark · light backgrounds", bg: "bg-cloud border border-line-light", w: 80, h: 80 },
 ];
 
 const icons = [
@@ -67,15 +65,15 @@ export default function BrandPage() {
           <Eyebrow number="01">Logo Concept</Eyebrow>
           <div className="mt-8 grid gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="text-display-md">The Positioned Block.</h2>
+              <h2 className="text-display-md">The Block Mark.</h2>
               <div className="mt-6 space-y-4 text-slate">
-                <p>The monogram is a 48-unit square built from three blocks: a stem and two bowls that read as both <strong>B</strong> and <strong>P</strong>. A single orange module locks into the top-right grid position, completing the square.</p>
-                <p>The idea: capability is assembled from precise parts, and position is what turns parts into advantage. The wordmark is set in Space Grotesk Medium with wide tracking for an engineered, institutional voice.</p>
+                <p>The logo pairs a solid square <strong>block mark</strong> with a two-line wordmark. Interlocking arcs are cut into the block to form a symmetrical lattice: strong from every side, built from parts that hold each other in place.</p>
+                <p>The block mark is always Signal Orange. The wordmark, set in a heavy grotesque, is Deep Teal on light backgrounds and White on dark backgrounds. The logo was adopted in December 2026 (brand version 3.1).</p>
               </div>
               <ul className="mt-8 space-y-2 text-sm text-slate">
-                <li><strong className="text-ink">Clear space:</strong> the width of the orange module (⅙ of the mark) on all sides.</li>
-                <li><strong className="text-ink">Minimum size:</strong> primary logo 120px wide on screen; monogram 16px.</li>
-                <li><strong className="text-ink">Never:</strong> recolour the orange module, rotate, outline, add effects or place on busy imagery.</li>
+                <li><strong className="text-ink">Clear space:</strong> a quarter of the block mark&rsquo;s width on all sides.</li>
+                <li><strong className="text-ink">Minimum size:</strong> primary logo 140px wide on screen (35mm in print); block mark 16px.</li>
+                <li><strong className="text-ink">Never:</strong> recolour the block mark, separate or rearrange the wordmark lines, rotate, outline, add effects or place on busy imagery.</li>
               </ul>
             </div>
             <div className="flex items-center justify-center bg-ink p-12 text-cloud">
