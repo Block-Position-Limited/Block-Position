@@ -63,7 +63,7 @@ export default function AboutPage() {
               { k: "Vision", v: company.vision },
             ].map((m) => (
               <div key={m.k} className="bg-ink p-8 sm:p-12" data-reveal>
-                <Monogram className="size-7 text-steel" />
+                <Monogram mono className="size-7 text-steel" />
                 <h2 className="mt-10 eyebrow text-signal">{m.k}</h2>
                 <p className="text-display-sm mt-5 text-cloud">{m.v}</p>
               </div>
